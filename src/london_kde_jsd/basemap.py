@@ -65,12 +65,19 @@ def fetch_basemap(
             round((ty1 - iy0) * 256),
         )
     )
+    # 淡色化の前に水域（OSM標準の水色 ≈ #AAD3DF）のマスクを取り、後で塗り戻す
+    src = np.asarray(img, dtype=np.int16)
+    water_ref = np.array([170, 211, 223], dtype=np.int16)
+    water = (np.abs(src - water_ref) < 18).all(axis=2)
+
     img = ImageEnhance.Color(img).enhance(saturation)
     img = ImageEnhance.Brightness(img).enhance(1.15)
     img = ImageEnhance.Contrast(img).enhance(0.85)
+    out = np.asarray(img).copy()
+    out[water] = (168, 214, 232)  # テムズ等の水域だけ明るい水色に
     x0, y0 = lonlat_to_merc(lon0, lat0)
     x1, y1 = lonlat_to_merc(lon1, lat1)
-    return np.asarray(img), (float(x0), float(x1), float(y0), float(y1))
+    return out, (float(x0), float(x1), float(y0), float(y1))
 
 
 def bng_to_lonlat_affine(bng: np.ndarray, lonlat: np.ndarray):
