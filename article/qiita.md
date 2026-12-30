@@ -6,9 +6,9 @@
 
 これに統計で答えた人がいる。保険数理士 R. D. Clarke が1946年に書いた、わずか1ページの論文だ[^clarke]。本記事ではこの古典を実データ・実座標で再現し（①）、さらに現代の道具（カーネル密度推定と情報理論）で同じデータを検定し直す（②）。
 
-![ロンドンに落ちたV-2ロケットの着弾点地図](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/00_map/fig0_v2_map.png)
+![ロンドンに落ちたV-1・V-2の着弾点地図](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/00_map/fig0_v1v2_map.png)
 
-**図⓪**: ロンドン・カウンティ議会（LCC）の爆撃被害地図から復元されたV-2着弾点119件[^data]。東部・南東部に濃く、西部に薄い。さて、これは「狙い」なのか「偶然のムラ」なのか。
+**図⓪**: ロンドン・カウンティ議会（LCC）の爆撃被害地図から復元された着弾点[^data]。青がV-1飛行爆弾887件、赤がV-2ロケット119件。V-1は南に、V-2は東に偏って見える。さて、これは「狙い」なのか「偶然のムラ」なのか。
 <sub>地図: © OpenStreetMap contributors (ODbL) / データ: Shaw & Shaw, Zenodo doi:10.5281/zenodo.14882695 (CC-BY 4.0)</sub>
 
 ## この記事の問い
@@ -32,7 +32,7 @@ Clarkeがやったことは驚くほどシンプルだ。
 
 原論文には地図が1枚もない（場所は「南ロンドン」としか書かれていない）。なので、まず検定対象の領域を地図で見てみよう。Shaw & Shaw (2019)[^shaw] が公開した座標データを使う。
 
-![V-2着弾点とClarke流の検定領域](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/00_map/fig0_v2_map_aoi.png)
+![V-1・V-2着弾点とClarke流の検定領域](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/00_map/fig0_v1v2_map_aoi.png)
 
 **図①-1**: 冒頭の地図に検定領域（破線）を重ねたもの。この矩形の中をさらに拡大して、検定対象のV-1を見る。
 
