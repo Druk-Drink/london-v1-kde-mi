@@ -172,9 +172,9 @@ def lonlat_to_bng(lon, lat):
 
 
 LANDMARKS = [
-    # (名称, lon, lat, 写真ファイル, 吹き出し位置[軸割合], 接続位置)
-    ("ビッグベン", -0.1246, 51.5007, "photos/bigben.jpg", (0.175, 0.44)),
-    ("ロンドン橋", -0.0877, 51.5079, "photos/londonbridge.jpg", (0.52, 0.80)),
+    # (名称, lon, lat, 写真ファイル, 吹き出し位置[軸割合])
+    ("ビッグベン", -0.1246, 51.5007, "photos/bigben.jpg", (0.16, 0.42)),
+    ("タワーブリッジ", -0.0754, 51.5055, "photos/towerbridge.jpg", (0.50, 0.82)),
 ]
 
 fig, ax = plt.subplots(figsize=(10, 10 * (ay1 - ay0) / (ax1 - ax0)), dpi=200)
@@ -195,8 +195,8 @@ for name, lon, lat, photo, (fx, fy) in LANDMARKS:
     photo_path = OUT / photo
     if photo_path.exists():
         im = PILImage.open(photo_path)
-        im.thumbnail((360, 360))
-        box = OffsetImage(np.asarray(im), zoom=0.55)
+        im.thumbnail((300, 300))
+        box = OffsetImage(np.asarray(im), zoom=0.62)
     else:
         box = TextArea(f"📷 {name}\n（写真を後で挿入）", textprops=dict(fontsize=9))
     ab = AnnotationBbox(
@@ -223,7 +223,9 @@ ax.plot([sx, sx + 5000], [sy, sy], color=INK, lw=3, solid_capstyle="butt")
 ax.text(sx, sy + (ay1 - ay0) * 0.012, "5 km", fontsize=10, color=INK)
 ax.text(0.998, 0.004,
         "地図: © OpenStreetMap contributors (ODbL) / "
-        "着弾データ: Shaw & Shaw, Zenodo doi:10.5281/zenodo.14882695 (CC-BY 4.0)",
+        "着弾データ: Shaw & Shaw, Zenodo doi:10.5281/zenodo.14882695 (CC-BY 4.0)\n"
+        "写真: Tower Bridge © Diliff, Big Ben © Lisboaff "
+        "(Wikimedia Commons, CC BY-SA 3.0)",
         transform=ax.transAxes, fontsize=7.5, color="#555", ha="right", va="bottom",
         bbox=dict(facecolor="white", alpha=0.8, edgecolor="none", boxstyle="round,pad=0.2"))
 ax.set_xlim(ax0, ax1)
