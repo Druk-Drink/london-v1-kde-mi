@@ -60,15 +60,27 @@ class RectRegion:
         return (self.xmax - self.xmin) * (self.ymax - self.ymin) / 1e6
 
 
-def kde_on_grid(points: np.ndarray, centers: np.ndarray, h: float) -> np.ndarray:
+def kde_on_grid(
+    points: np.ndarray,
+    centers: np.ndarray,
+    h: float,
+    weights: np.ndarray | None = None,
+    chunk: int = 1024,
+) -> np.ndarray:
     """ガウシアンKDEをセル中心で評価し、領域内総和1に正規化した確率ベクトルを返す。
 
-    重み付き点群にも対応できるよう素朴な全対距離で計算する（M, N とも数百〜千
-    規模なので十分速い）。
+    仕様(v3 ステップ3)どおり「正規化 → ε加算 → 再正規化」の順で処理する。
+    セル側をチャンク分割して全対距離を計算し、M×N 中間配列のメモリを
+    chunk×N に抑える（250mセル感度分析・ケースB全域でも破綻しない）。
+    weights は GMM 帰無密度など非一様重みの求積点に使う。
     """
-    d2 = ((centers[:, None, :] - points[None, :, :]) ** 2).sum(axis=2)
-    dens = np.exp(-d2 / (2 * h * h)).sum(axis=1)
-    p = dens + EPS
+    dens = np.empty(len(centers))
+    for i in range(0, len(centers), chunk):
+        d2 = ((centers[i : i + chunk, None, :] - points[None, :, :]) ** 2).sum(axis=2)
+        k = np.exp(-d2 / (2 * h * h))
+        dens[i : i + chunk] = k @ weights if weights is not None else k.sum(axis=1)
+    p = dens / dens.sum()
+    p = p + EPS
     return p / p.sum()
 
 
@@ -93,7 +105,7 @@ def jsd_bits(p: np.ndarray, q: np.ndarray) -> float:
     """2確率ベクトル間のジェンセン・シャノン・ダイバージェンス [bit]。"""
     m = 0.5 * (p + q)
     kl = lambda a, b: float(np.sum(a * np.log2(a / b)))  # noqa: E731
-    return 0.5 * kl(p, m) + 0.5 * kl(q, m)
+    return max(0.0, 0.5 * kl(p, m) + 0.5 * kl(q, m))
 
 
 def mc_test_uniform(

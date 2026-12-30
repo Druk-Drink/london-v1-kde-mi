@@ -61,20 +61,27 @@ def power_jsd(
     rng: np.random.Generator,
     alpha: float = 0.05,
 ) -> float:
-    """KDE+JSD 検定の検出力。帰無分布は一度だけ構築して全データセットで共有する。"""
+    """KDE+JSD 検定の検出力 Power = P(p < alpha)。
+
+    p 値は本番 (mc_test_uniform) と同一の規則 (1+Σ𝕀(T_sim>=T)) / (n_sim+1) で
+    計算する。帰無分布 t_sim は一様CSRでサンプラーに依存しないため全データ
+    セットで共有するが、その分だけ推定誤差がデータセット間で相関するので、
+    n_sim は十分大きく（>= 2000 推奨）取ること。
+    """
     centers = region.centers()
     p_null = null_density_uniform(region, h)
-    t_sim = np.array(
+    t_sim = np.sort(
         [
             jsd_bits(kde_on_grid(region.sample_uniform(n_total, rng), centers, h), p_null)
             for _ in range(n_sim)
         ]
     )
-    crit = np.quantile(t_sim, 1 - alpha)
     hits = 0
     for _ in range(n_datasets):
         t = jsd_bits(kde_on_grid(sampler(rng), centers, h), p_null)
-        hits += int(t > crit)
+        n_ge = n_sim - int(np.searchsorted(t_sim, t, side="left"))
+        p = (1 + n_ge) / (n_sim + 1)
+        hits += int(p < alpha)
     return hits / n_datasets
 
 

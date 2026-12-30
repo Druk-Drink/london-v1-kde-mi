@@ -44,9 +44,13 @@ def mad_test_uniform(
     l_sims = np.empty((n_sim, len(r_grid)))
     for b in range(n_sim):
         l_sims[b] = l_minus_r(region.sample_uniform(n, rng), region, r_grid)
-    center = l_sims.mean(axis=0)
+    # 交換可能性を保つため、各模擬系列の偏差は自分を除いた平均（leave-one-out）
+    # から測る。観測側は全模擬の平均から測る（自分を含まない点で対称になる）。
+    total = l_sims.sum(axis=0)
+    center = total / n_sim
     t_obs = float(np.max(np.abs(l_obs - center)))
-    t_sim = np.max(np.abs(l_sims - center), axis=1)
+    loo = (total[None, :] - l_sims) / (n_sim - 1)
+    t_sim = np.max(np.abs(l_sims - loo), axis=1)
     p = (1 + int((t_sim >= t_obs).sum())) / (n_sim + 1)
     return {
         "p": p,
