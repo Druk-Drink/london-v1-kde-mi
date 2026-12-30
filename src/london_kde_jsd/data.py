@@ -23,6 +23,14 @@ REGION_A = RectRegion(525000, 543000, 172000, 180000, cell=500)
 REGION_C = RectRegion(532000, 544000, 171500, 180000, cell=500)
 
 
+def load_impacts_lonlat(weapon: str) -> np.ndarray:
+    """着弾点の WGS84 経度緯度 (N, 2) を返す。weapon は 'V1' か 'V2'。"""
+    path = DATA_DIR / f"{weapon}-impacts.csv"
+    with open(path) as f:
+        rows = list(csv.DictReader(f))
+    return np.array([[float(r["lon"]), float(r["lat"])] for r in rows])
+
+
 def load_impacts(weapon: str) -> np.ndarray:
     """着弾点の BNG 座標 (N, 2) を返す。weapon は 'V1' か 'V2'。"""
     path = DATA_DIR / f"{weapon}-impacts.csv"
