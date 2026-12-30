@@ -1,0 +1,6 @@
+# 参考文献PDF（著作権物のためコミットしない）
+*.pdf
+
+.DS_Store
+__pycache__/
+.venv/
