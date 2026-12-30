@@ -160,3 +160,48 @@ ax.grid(axis="y", color="#E3E0D8", lw=0.7, zorder=0)
 fig.tight_layout()
 fig.savefig(OUT / "fig1_poisson.png", bbox_inches="tight")
 print("saved: fig1_poisson.png")
+
+# --- 図1b: 地図上のマスごとヒット数（背景が見える半透明コロプレス） ---
+from matplotlib.colors import BoundaryNorm, ListedColormap
+from matplotlib.cm import ScalarMappable
+
+fig, ax = plt.subplots(figsize=(10, 6), dpi=200)
+ax.imshow(img, extent=[mx0, mx1, my0, my1], origin="upper")
+# 0は塗らず、1..5+ を Blues の段階色（半透明）で
+base = plt.get_cmap("Blues")
+levels = [1, 2, 3, 4, 5, 6]
+colors = [base(0.25 + 0.15 * i) for i in range(5)]
+cmap = ListedColormap([(r, g, b, 0.62) for r, g, b, _ in colors])
+norm = BoundaryNorm(levels, cmap.N)
+masked = np.ma.masked_equal(counts, 0)
+ax.imshow(
+    masked, origin="lower", cmap=cmap, norm=norm,
+    extent=[REGION_A.xmin, REGION_A.xmax, REGION_A.ymin, REGION_A.ymax],
+    aspect="equal", zorder=3, interpolation="nearest",
+)
+for gx in np.arange(REGION_A.xmin, REGION_A.xmax + 1, REGION_A.cell):
+    ax.plot([gx, gx], [REGION_A.ymin, REGION_A.ymax], color=INK, lw=0.4, alpha=0.4, zorder=4)
+for gy in np.arange(REGION_A.ymin, REGION_A.ymax + 1, REGION_A.cell):
+    ax.plot([REGION_A.xmin, REGION_A.xmax], [gy, gy], color=INK, lw=0.4, alpha=0.4, zorder=4)
+ax.plot(rect_bng[:, 0], rect_bng[:, 1], color=INK, lw=2, ls=(0, (6, 3)), zorder=5)
+ax.text(
+    0.012, 0.97, "マスごとのV-1ヒット数（532発を576マスで集計）",
+    transform=ax.transAxes, fontsize=12, fontweight="bold", color=INK, va="top",
+    bbox=dict(facecolor="white", alpha=0.85, edgecolor="none", boxstyle="round,pad=0.35"),
+)
+sm = ScalarMappable(cmap=ListedColormap(colors), norm=norm)
+cbar = fig.colorbar(sm, ax=ax, shrink=0.75, pad=0.01, ticks=[1.5, 2.5, 3.5, 4.5, 5.5])
+cbar.ax.set_yticklabels(["1", "2", "3", "4", "5+"])
+cbar.set_label("ヒット数（0のマスは塗りなし）", fontsize=9)
+ax.text(
+    0.998, 0.004,
+    "地図: © OpenStreetMap contributors (ODbL) / データ: Shaw & Shaw, Zenodo (CC-BY 4.0)",
+    transform=ax.transAxes, fontsize=7, color="#555", ha="right", va="bottom",
+    bbox=dict(facecolor="white", alpha=0.8, edgecolor="none", boxstyle="round,pad=0.2"),
+)
+ax.set_xlim(mx0, mx1)
+ax.set_ylim(my0, my1)
+ax.set_axis_off()
+fig.tight_layout(pad=0.3)
+fig.savefig(OUT / "fig1_aoi_counts_map.png", bbox_inches="tight")
+print("saved: fig1_aoi_counts_map.png")
