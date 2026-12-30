@@ -154,3 +154,81 @@ ax.text(
 )
 fig.savefig(OUT / "fig0_v1v2_map_aoi.png", bbox_inches="tight")
 print("saved: fig0_v1v2_map_aoi.png")
+
+# --- ランドマーク吹き出し版（コミュニケーション用: ロンドンを想起させる） ---
+# photos/bigben.jpg, photos/londonbridge.jpg があれば埋め込み、無ければ枠のみ。
+from matplotlib.offsetbox import AnnotationBbox, OffsetImage, TextArea  # noqa: E402
+from PIL import Image as PILImage  # noqa: E402
+
+# lon/lat -> BNG の逆アフィン（to_ll と同じ点群から逆向きにフィット）
+_v1ll = load_impacts_lonlat("V1")
+_v1bng = load_impacts("V1")
+_A = np.c_[_v1ll, np.ones(len(_v1ll))]
+_coef_inv, *_ = np.linalg.lstsq(_A, _v1bng, rcond=None)
+
+
+def lonlat_to_bng(lon, lat):
+    return np.array([lon, lat, 1.0]) @ _coef_inv
+
+
+LANDMARKS = [
+    # (名称, lon, lat, 写真ファイル, 吹き出し位置[軸割合], 接続位置)
+    ("ビッグベン", -0.1246, 51.5007, "photos/bigben.jpg", (0.175, 0.44)),
+    ("ロンドン橋", -0.0877, 51.5079, "photos/londonbridge.jpg", (0.52, 0.80)),
+]
+
+fig, ax = plt.subplots(figsize=(10, 10 * (ay1 - ay0) / (ax1 - ax0)), dpi=200)
+ax.imshow(img2, extent=[ax0, ax1, ay0, ay1], origin="upper")
+ax.scatter(v1[:, 0], v1[:, 1], s=16, c=V1_COLOR, edgecolors="white", linewidths=0.4,
+           alpha=0.75, zorder=3, label=f"V-1 飛行爆弾（{len(v1)} 件）")
+ax.scatter(v2[:, 0], v2[:, 1], s=42, c=V2_COLOR, edgecolors="white", linewidths=0.9,
+           alpha=0.9, zorder=4, label=f"V-2 ロケット（{len(v2)} 件）")
+
+for name, lon, lat, photo, (fx, fy) in LANDMARKS:
+    bx, by = lonlat_to_bng(lon, lat)
+    # 目印（黒縁の金色スター）
+    ax.scatter([bx], [by], s=230, marker="*", c="#F2B705", edgecolors="#20242A",
+               linewidths=1.2, zorder=6)
+    # 吹き出し先の座標（軸割合 → データ座標）
+    tx = ax0 + (ax1 - ax0) * fx
+    ty = ay0 + (ay1 - ay0) * fy
+    photo_path = OUT / photo
+    if photo_path.exists():
+        im = PILImage.open(photo_path)
+        im.thumbnail((360, 360))
+        box = OffsetImage(np.asarray(im), zoom=0.55)
+    else:
+        box = TextArea(f"📷 {name}\n（写真を後で挿入）", textprops=dict(fontsize=9))
+    ab = AnnotationBbox(
+        box, (bx, by), xybox=(tx, ty), xycoords="data", boxcoords="data",
+        frameon=True, pad=0.4,
+        bboxprops=dict(edgecolor="#20242A", facecolor="white", lw=1.2),
+        arrowprops=dict(arrowstyle="-", color="#20242A", lw=1.4,
+                        shrinkA=4, shrinkB=10),
+        zorder=7,
+    )
+    ax.add_artist(ab)
+    ax.annotate(name, (tx, ty), xytext=(0, -14), textcoords="offset points",
+                ha="center", va="top", fontsize=10, fontweight="bold", color=INK, zorder=8,
+                bbox=dict(facecolor="white", alpha=0.85, edgecolor="none",
+                          boxstyle="round,pad=0.2"))
+
+ax.text(0.012, 0.976, "ロンドンに落ちた V-1 / V-2（1944–45）",
+        transform=ax.transAxes, fontsize=15, fontweight="bold", color=INK, va="top",
+        bbox=dict(facecolor="white", alpha=0.85, edgecolor="none", boxstyle="round,pad=0.35"))
+ax.legend(loc="upper right", fontsize=10, framealpha=1.0, edgecolor="#CCC")
+sx = ax0 + (ax1 - ax0) * 0.04
+sy = ay0 + (ay1 - ay0) * 0.05
+ax.plot([sx, sx + 5000], [sy, sy], color=INK, lw=3, solid_capstyle="butt")
+ax.text(sx, sy + (ay1 - ay0) * 0.012, "5 km", fontsize=10, color=INK)
+ax.text(0.998, 0.004,
+        "地図: © OpenStreetMap contributors (ODbL) / "
+        "着弾データ: Shaw & Shaw, Zenodo doi:10.5281/zenodo.14882695 (CC-BY 4.0)",
+        transform=ax.transAxes, fontsize=7.5, color="#555", ha="right", va="bottom",
+        bbox=dict(facecolor="white", alpha=0.8, edgecolor="none", boxstyle="round,pad=0.2"))
+ax.set_xlim(ax0, ax1)
+ax.set_ylim(ay0, ay1)
+ax.set_axis_off()
+fig.tight_layout(pad=0.3)
+fig.savefig(OUT / "fig0_v1v2_map_landmarks.png", bbox_inches="tight")
+print("saved: fig0_v1v2_map_landmarks.png")
