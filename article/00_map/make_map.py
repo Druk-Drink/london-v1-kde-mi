@@ -91,3 +91,46 @@ ax.text(
 )
 fig.savefig(OUT / "fig0_v2_map_aoi.png", bbox_inches="tight")
 print("saved: fig0_v2_map_aoi.png")
+
+# --- V-1 + V-2 両方入りの地図（BNG軸） ---
+plt.close("all")
+v1 = load_impacts("V1")
+allpts = np.vstack([v1, v2])
+ax0, ay0 = allpts.min(axis=0) - pad
+ax1, ay1 = allpts.max(axis=0) + pad
+img2 = fetch_basemap_bng(ax0, ax1, ay0, ay1, to_ll, zoom=12)
+
+V1_COLOR = "#2B6CB0"  # 青（V-2の赤と色覚多様性でも区別できるペア）
+fig, ax = plt.subplots(figsize=(10, 10 * (ay1 - ay0) / (ax1 - ax0)), dpi=200)
+ax.imshow(img2, extent=[ax0, ax1, ay0, ay1], origin="upper")
+ax.scatter(
+    v1[:, 0], v1[:, 1], s=16, c=V1_COLOR, edgecolors="white", linewidths=0.4,
+    alpha=0.75, zorder=3, label=f"V-1 飛行爆弾（{len(v1)} 件）",
+)
+ax.scatter(
+    v2[:, 0], v2[:, 1], s=42, c=V2_COLOR, edgecolors="white", linewidths=0.9,
+    alpha=0.9, zorder=4, label=f"V-2 ロケット（{len(v2)} 件）",
+)
+ax.text(
+    0.012, 0.976, "ロンドンに落ちた V-1 / V-2（1944–45）",
+    transform=ax.transAxes, fontsize=15, fontweight="bold", color=INK, va="top",
+    bbox=dict(facecolor="white", alpha=0.85, edgecolor="none", boxstyle="round,pad=0.35"),
+)
+ax.legend(loc="upper right", fontsize=10, framealpha=1.0, edgecolor="#CCC")
+sx = ax0 + (ax1 - ax0) * 0.04
+sy = ay0 + (ay1 - ay0) * 0.05
+ax.plot([sx, sx + 5000], [sy, sy], color=INK, lw=3, solid_capstyle="butt")
+ax.text(sx, sy + (ay1 - ay0) * 0.012, "5 km", fontsize=10, color=INK)
+ax.text(
+    0.998, 0.004,
+    "地図: © OpenStreetMap contributors (ODbL) / "
+    "着弾データ: Shaw & Shaw, Zenodo doi:10.5281/zenodo.14882695 (CC-BY 4.0)",
+    transform=ax.transAxes, fontsize=7.5, color="#555", ha="right", va="bottom",
+    bbox=dict(facecolor="white", alpha=0.8, edgecolor="none", boxstyle="round,pad=0.2"),
+)
+ax.set_xlim(ax0, ax1)
+ax.set_ylim(ay0, ay1)
+ax.set_axis_off()
+fig.tight_layout(pad=0.3)
+fig.savefig(OUT / "fig0_v1v2_map.png", bbox_inches="tight")
+print("saved: fig0_v1v2_map.png")
