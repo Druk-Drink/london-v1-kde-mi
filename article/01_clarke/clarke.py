@@ -62,7 +62,7 @@ with open(OUT / "table.md", "w") as f:
     for lab, e, o in zip(labels, exp_freq, obs_freq):
         f.write(f"| {lab} | {e:.2f} | {o} |\n")
     f.write(f"\nN={n}発, M={m}マス, λ={lam:.3f}。")
-    f.write(f"χ²={chi2:.2f}（尾部4以上を併合, 自由度{dof}）, p={pval:.3f}\n")
+    f.write(f"χ²={chi2:.2f}（6区分・λ推定込み, 自由度{dof}）, p={pval:.3f}\n")
 
 # --- 図1: AOIの地図 ---
 rect_bng = np.array(
@@ -82,7 +82,7 @@ img = fetch_basemap_bng(mx0, mx1, my0, my1, to_ll, zoom=12)
 fig, ax = plt.subplots(figsize=(10, 6), dpi=200)
 ax.imshow(img, extent=[mx0, mx1, my0, my1], origin="upper")
 out = ~inside
-ax.scatter(bng[out, 0], bng[out, 1], s=10, c="#9AA0AB", alpha=0.5, lw=0, zorder=2,
+ax.scatter(bng[out, 0], bng[out, 1], s=14, c="#8A8F98", edgecolors="white", linewidths=0.3, alpha=0.8, zorder=2,
            label="V-1（領域外）")
 ax.scatter(
     pts[:, 0], pts[:, 1], s=18, c=V1_COLOR, edgecolors="white", linewidths=0.4, alpha=0.85,
@@ -94,7 +94,7 @@ ax.text(
     transform=ax.transAxes, fontsize=12, fontweight="bold", color=INK, va="top",
     bbox=dict(facecolor="white", alpha=0.85, edgecolor="none", boxstyle="round,pad=0.35"),
 )
-ax.legend(loc="lower left", fontsize=9, framealpha=0.9)
+ax.legend(loc="lower left", fontsize=9, framealpha=1.0, edgecolor="#CCC")
 ax.text(
     0.998, 0.004,
     "地図: © OpenStreetMap contributors (ODbL) / データ: Shaw & Shaw, Zenodo (CC-BY 4.0)",
@@ -117,17 +117,20 @@ rcounts = np.zeros_like(counts)
 np.add.at(rcounts, (riy, rix), 1)
 
 vmax = max(counts.max(), rcounts.max())
-fig, axes = plt.subplots(2, 1, figsize=(10, 5.6), dpi=200)
-for ax, c, title in [
-    (axes[0], counts, f"実測のV-1着弾（{n}発）: 0.25 km²マスごとのヒット数"),
-    (axes[1], rcounts, f"完全ランダムに{n}発落とした場合（シミュレーション1回）"),
-]:
+# クイズ形式: どちらが実測か当てさせる（実測はB。本文キャプションで種明かし）
+panels = [("A", rcounts), ("B", counts)]
+fig, axes = plt.subplots(2, 1, figsize=(10, 5.8), dpi=200)
+fig.suptitle(
+    f"片方は実測のV-1着弾（{n}発）、片方は完全ランダム。どちらが実測？",
+    fontsize=13, x=0.44, y=0.98,
+)
+for ax, (lab, c) in zip(axes, panels):
     im = ax.imshow(c, origin="lower", cmap=SEQ_CMAP, vmin=0, vmax=vmax, aspect="equal")
-    ax.set_title(title, fontsize=11, loc="left")
+    ax.set_title(lab, fontsize=13, fontweight="bold", loc="left")
     ax.set_xticks([])
     ax.set_yticks([])
 cbar = fig.colorbar(im, ax=axes, shrink=0.85, pad=0.015)
-cbar.set_label("ヒット数", fontsize=9)
+cbar.set_label("0.25 km²マスごとのヒット数（5+は飽和）", fontsize=9)
 fig.savefig(OUT / "fig1_grid_counts.png", bbox_inches="tight")
 print("saved: fig1_grid_counts.png")
 
@@ -136,7 +139,7 @@ fig, ax = plt.subplots(figsize=(8, 4.6), dpi=200)
 ks = np.arange(6)
 width = 0.6
 ax.bar(
-    ks, obs_freq, width, color="#3B6FB5", label="観測マス数", zorder=2,
+    ks, obs_freq, width, color="#4A90C4", label="観測マス数", zorder=2,
     edgecolor="white", linewidth=0.5,
 )
 ax.plot(ks, exp_freq, "o--", color=INK, ms=7, lw=1.5, label=f"ポアソン期待値 (λ={lam:.3f})", zorder=3)
