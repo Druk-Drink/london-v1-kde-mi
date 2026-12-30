@@ -157,7 +157,12 @@ print("saved: fig0_v1v2_map_aoi.png")
 
 # --- ランドマーク吹き出し版（コミュニケーション用: ロンドンを想起させる） ---
 # photos/bigben.jpg, photos/londonbridge.jpg があれば埋め込み、無ければ枠のみ。
-from matplotlib.offsetbox import AnnotationBbox, OffsetImage, TextArea  # noqa: E402
+from matplotlib.offsetbox import (  # noqa: E402
+    AnnotationBbox,
+    OffsetImage,
+    TextArea,
+    VPacker,
+)
 from PIL import Image as PILImage  # noqa: E402
 
 # lon/lat -> BNG の逆アフィン（to_ll と同じ点群から逆向きにフィット）
@@ -172,9 +177,11 @@ def lonlat_to_bng(lon, lat):
 
 
 LANDMARKS = [
-    # (名称, lon, lat, 写真ファイル, 吹き出し位置[軸割合])
-    ("ビッグベン", -0.1246, 51.5007, "photos/bigben.jpg", (0.16, 0.42)),
-    ("タワーブリッジ", -0.0754, 51.5055, "photos/towerbridge.jpg", (0.50, 0.82)),
+    # (名称, lon, lat, 写真ファイル, クレジット, 吹き出し位置[軸割合])
+    ("ビッグベン", -0.1246, 51.5007, "photos/bigben.jpg",
+     "© Lisboaff (Wikimedia Commons, CC BY-SA 3.0)", (0.16, 0.42)),
+    ("タワーブリッジ", -0.0754, 51.5055, "photos/towerbridge.jpg",
+     "© Diliff (Wikimedia Commons, CC BY-SA 3.0)", (0.50, 0.82)),
 ]
 
 fig, ax = plt.subplots(figsize=(10, 10 * (ay1 - ay0) / (ax1 - ax0)), dpi=200)
@@ -184,7 +191,7 @@ ax.scatter(v1[:, 0], v1[:, 1], s=16, c=V1_COLOR, edgecolors="white", linewidths=
 ax.scatter(v2[:, 0], v2[:, 1], s=42, c=V2_COLOR, edgecolors="white", linewidths=0.9,
            alpha=0.9, zorder=4, label=f"V-2 ロケット（{len(v2)} 件）")
 
-for name, lon, lat, photo, (fx, fy) in LANDMARKS:
+for name, lon, lat, photo, credit, (fx, fy) in LANDMARKS:
     bx, by = lonlat_to_bng(lon, lat)
     # 目印（黒縁の金色スター）
     ax.scatter([bx], [by], s=230, marker="*", c="#F2B705", edgecolors="#20242A",
@@ -194,24 +201,36 @@ for name, lon, lat, photo, (fx, fy) in LANDMARKS:
     ty = ay0 + (ay1 - ay0) * fy
     photo_path = OUT / photo
     if photo_path.exists():
-        im = PILImage.open(photo_path)
+        im = PILImage.open(photo_path).convert("RGB")
         im.thumbnail((300, 300))
-        box = OffsetImage(np.asarray(im), zoom=0.62)
+        # 名称は写真の中（下部に半透明の黒帯 + 白文字）
+        from matplotlib import font_manager as _fm
+        from PIL import ImageDraw, ImageFont
+        fpath = _fm.findfont("Hiragino Sans")
+        fnt = ImageFont.truetype(fpath, size=max(13, im.width // 22))
+        draw = ImageDraw.Draw(im, "RGBA")
+        tb = draw.textbbox((0, 0), name, font=fnt)
+        th = tb[3] - tb[1]
+        band_h = th + 14
+        draw.rectangle([(0, im.height - band_h), (im.width, im.height)],
+                       fill=(20, 22, 26, 150))
+        draw.text(((im.width - (tb[2] - tb[0])) / 2, im.height - band_h + 6 - tb[1]),
+                  name, font=fnt, fill=(255, 255, 255, 255))
+        img_box = OffsetImage(np.asarray(im), zoom=0.62)
     else:
-        box = TextArea(f"📷 {name}\n（写真を後で挿入）", textprops=dict(fontsize=9))
+        img_box = TextArea(f"📷 {name}\n（写真を後で挿入）", textprops=dict(fontsize=9))
+    # 白地はライセンス1行だけ（小さく）
+    credit_box = TextArea(credit, textprops=dict(fontsize=5.5, color="#555"))
+    box = VPacker(children=[img_box, credit_box], align="center", pad=0, sep=2)
     ab = AnnotationBbox(
         box, (bx, by), xybox=(tx, ty), xycoords="data", boxcoords="data",
-        frameon=True, pad=0.4,
+        frameon=True, pad=0.15,
         bboxprops=dict(edgecolor="#20242A", facecolor="white", lw=1.2),
         arrowprops=dict(arrowstyle="-", color="#20242A", lw=1.4,
                         shrinkA=4, shrinkB=10),
         zorder=7,
     )
     ax.add_artist(ab)
-    ax.annotate(name, (tx, ty), xytext=(0, -14), textcoords="offset points",
-                ha="center", va="top", fontsize=10, fontweight="bold", color=INK, zorder=8,
-                bbox=dict(facecolor="white", alpha=0.85, edgecolor="none",
-                          boxstyle="round,pad=0.2"))
 
 ax.text(0.012, 0.976, "ロンドンに落ちた V-1 / V-2（1944–45）",
         transform=ax.transAxes, fontsize=15, fontweight="bold", color=INK, va="top",
