@@ -134,3 +134,23 @@ ax.set_axis_off()
 fig.tight_layout(pad=0.3)
 fig.savefig(OUT / "fig0_v1v2_map.png", bbox_inches="tight")
 print("saved: fig0_v1v2_map.png")
+
+# --- V-1 + V-2 + AOI ---
+rect = np.array(
+    [
+        [REGION_A.xmin, REGION_A.ymin],
+        [REGION_A.xmax, REGION_A.ymin],
+        [REGION_A.xmax, REGION_A.ymax],
+        [REGION_A.xmin, REGION_A.ymax],
+        [REGION_A.xmin, REGION_A.ymin],
+    ]
+)
+ax.plot(rect[:, 0], rect[:, 1], color=INK, lw=2.4, ls=(0, (6, 3)), zorder=5)
+ax.text(
+    REGION_A.xmin + 300, REGION_A.ymax + 300,
+    "①の検定領域（Clarke流・南ロンドン 144 km²）",
+    fontsize=10.5, color=INK, fontweight="bold", va="bottom", zorder=6,
+    bbox=dict(facecolor="white", alpha=0.88, edgecolor="none", boxstyle="round,pad=0.3"),
+)
+fig.savefig(OUT / "fig0_v1v2_map_aoi.png", bbox_inches="tight")
+print("saved: fig0_v1v2_map_aoi.png")
