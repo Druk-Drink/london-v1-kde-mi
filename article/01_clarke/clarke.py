@@ -88,9 +88,14 @@ ax.scatter(
     pts[:, 0], pts[:, 1], s=18, c=V1_COLOR, edgecolors="white", linewidths=0.4, alpha=0.85,
     zorder=3, label="V-1（検定対象 532 発）",
 )
-ax.plot(rect_bng[:, 0], rect_bng[:, 1], color=INK, lw=2, ls=(0, (6, 3)), zorder=4)
+# 0.5 km x 0.5 km のマス目（36 x 16 = 576個）
+for gx in np.arange(REGION_A.xmin, REGION_A.xmax + 1, REGION_A.cell):
+    ax.plot([gx, gx], [REGION_A.ymin, REGION_A.ymax], color=INK, lw=0.4, alpha=0.45, zorder=4)
+for gy in np.arange(REGION_A.ymin, REGION_A.ymax + 1, REGION_A.cell):
+    ax.plot([REGION_A.xmin, REGION_A.xmax], [gy, gy], color=INK, lw=0.4, alpha=0.45, zorder=4)
+ax.plot(rect_bng[:, 0], rect_bng[:, 1], color=INK, lw=2, ls=(0, (6, 3)), zorder=5)
 ax.text(
-    0.012, 0.97, "Clarke流の検定対象領域（南ロンドン 18 km × 8 km = 144 km²）",
+    0.012, 0.97, "Clarke流の検定対象領域（南ロンドン 144 km² を 0.5 km 四方の 576 マスに分割）",
     transform=ax.transAxes, fontsize=12, fontweight="bold", color=INK, va="top",
     bbox=dict(facecolor="white", alpha=0.85, edgecolor="none", boxstyle="round,pad=0.35"),
 )
