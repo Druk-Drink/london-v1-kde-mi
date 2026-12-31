@@ -15,6 +15,8 @@
 ![Clarke (1946) "An Application of the Poisson Distribution" 全文](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/01_clarke/clarke1946_paper.png)
 <sub>Clarke (1946) "An Application of the Poisson Distribution", *Journal of the Institute of Actuaries*, 72, 481。本文・数式・結果の表まで含めてこれで全部である。</sub>
 
+Clarkeの結論はこうだ。南ロンドン144 km²に落ちた537発のマスごとの度数は、ポアソン分布の理論値と「実にきれいに一致」した（χ² = 1.17、自由度4、適合は極めて良好）。もし狙い撃ちでどこかに集中しているなら、ヒット数の多いマスと空のマスが理論より多くなるはずだが、そうはなっていない——つまり**「クラスター（狙い撃ちによる集中）仮説を支持する根拠は見つからなかった」**。市民が感じた「狙われている」は、ランダムが生むムラだった、というのが1946年の答えである。
+
 本記事ではこの古典を実データ・実座標で再現し（①）、さらに現代の道具（カーネル密度推定と情報理論）で同じデータを検定し直す（②）。
 
 ## この記事の問い
