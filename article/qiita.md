@@ -7,19 +7,19 @@
 
 1944年から45年にかけて、ロンドンにはV-1だけで2,300発以上（発射数は約1万発）、V-2も数百発が落ちた[^counts]。LCCの被害地図から復元された着弾点を、現代の地図に重ねてみる。
 
-![ロンドンに落ちたV-1・V-2の着弾点地図](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/00_map/fig0_v1v2_map_landmarks.png)
+![ロンドンに落ちたV-1・V-2の着弾点地図](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/00_map/fig0_v1v2_map_landmarks.png?v=20261231a)
 <sub><sub>**図⓪**: ロンドン・カウンティ議会（LCC）の爆撃被害地図から復元された着弾点[^data]。青がV-1（887件）、赤がV-2（119件）。タワーブリッジとビッグベンの写真は場所のイメージをつかむための目印であり、これらの建物に着弾したという意味ではない。写真: Tower Bridge © Diliff, Big Ben © Lisboaff（Wikimedia Commons, CC BY-SA 3.0）</sub></sub>
 
 ロンドン市民の間ではこう噂された——「**狙われている地区がある**」。同じ場所の近くに何発も落ちるからだ。
 
 例えばグリニッジ駅の周辺。駅をはさんだ半径300 mの円の中に、V-1が6発落ちている（LCC地図の162ページには、駅のすぐ脇に並んだ着弾が記録されている）。これを見れば「鉄道が狙われている」と考えるのが自然だろう。
 
-![グリニッジ駅周辺のV-1着弾ズームアップ](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/00_map/fig0_cluster_zoom.png)
+![グリニッジ駅周辺のV-1着弾ズームアップ](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/00_map/fig0_cluster_zoom.png?v=20261231a)
 <sub><sub>グリニッジ駅周辺のズームアップ。青がV-1着弾点。地図: © OpenStreetMap contributors (ODbL) / データ: Shaw & Shaw, Zenodo (CC-BY 4.0)</sub></sub>
 
 一方で、そこから西へ4 kmほどのオールド・ケント・ロード周辺には、同じ縮尺で見ても半径500 mに1発も落ちていない場所がある。
 
-![オールド・ケント・ロード周辺の空白地帯ズームアップ](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/00_map/fig0_empty_zoom.png)
+![オールド・ケント・ロード周辺の空白地帯ズームアップ](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/00_map/fig0_empty_zoom.png?v=20261231a)
 <sub><sub>同じ縮尺のズームアップ。この円の中にV-1の記録はない。地図: © OpenStreetMap contributors (ODbL) / データ: Shaw & Shaw, Zenodo (CC-BY 4.0)</sub></sub>
 
 密に落ちた場所と、まったく落ちていない場所。この差は「狙い」なのか、それとも偶然でも起きることなのか。
@@ -27,7 +27,7 @@
 
 この噂に統計で答えたのが、保険数理士のR. D. Clarkeだ。1946年、わずか1ページの論文で[^clarke]。
 
-![Clarke (1946) "An Application of the Poisson Distribution" 全文](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/01_clarke/clarke1946_paper.png)
+![Clarke (1946) "An Application of the Poisson Distribution" 全文](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/01_clarke/clarke1946_paper.png?v=20261231a)
 <sub><sub>Clarke (1946) "An Application of the Poisson Distribution", *Journal of the Institute of Actuaries*, 72, 481。本文・数式・結果の表まで含めてこれで全部である。</sub></sub>
 
 彼の結論は、**狙い撃ち（クラスター）仮説を支持する根拠はない**、というものだった。
@@ -50,7 +50,7 @@ Clarkeのアイデアは驚くほどシンプルだ——**ランダムなら着
 
 ここで注意したいのは、**ランダム＝均等ではない**ということだ。試しに、本当にランダムに532発ばらまくシミュレーションを2回やってみる。
 
-![一様ランダムに532発ばらまいたシミュレーション2回](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/01_clarke/fig1_grid_counts.png)
+![一様ランダムに532発ばらまいたシミュレーション2回](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/01_clarke/fig1_grid_counts.png?v=20261231a)
 <sub><sub>**図①-1**: どちらも一様ランダムに532発をばらまいたもの。</sub></sub>
 
 どちらも完全にランダムなのに、「濃いマスの連なり」や「空白地帯」が自然に生じているし、ムラの出方も毎回違う。冒頭で見たグリニッジの密集や空白地帯も、この範囲に収まっているかもしれない——それを目視ではなく統計で確かめるのが、ポアソン分布との照合だ。
@@ -59,7 +59,7 @@ Clarkeのアイデアは驚くほどシンプルだ——**ランダムなら着
 
 原論文には地図が1枚もない（場所は「南ロンドン」としか書かれていない）。なので、まず検定対象の領域を地図で見てみよう。Shaw & Shaw (2019)[^shaw] が公開した座標データを使う。Clarkeは南ロンドンから144 km²の領域を選んだ[^aoi]。
 
-![V-1・V-2着弾点とClarke流の検定領域](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/00_map/fig0_v1v2_map_aoi.png)
+![V-1・V-2着弾点とClarke流の検定領域](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/00_map/fig0_v1v2_map_aoi.png?v=20261231a)
 <sub><sub>**図①-2**: 冒頭の地図に検定領域（破線）を重ねたもの。この矩形の中をさらに拡大して、検定対象のV-1を見る。</sub></sub>
 
 この領域を0.5 km四方のマス目576個に切る。
@@ -76,7 +76,7 @@ Clarkeのアイデアは驚くほどシンプルだ——**ランダムなら着
 
 532発を576マスで割ると、1マスあたり平均 λ = 532/576 ≈ 0.92発。ランダムなら、ヒット数の度数分布は Poisson(0.92) に従うはずだ。実測と理論値を比べる。
 
-![観測度数とポアソン期待値の比較](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/01_clarke/fig1_poisson.png)
+![観測度数とポアソン期待値の比較](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/01_clarke/fig1_poisson.png?v=20261231a)
 <sub><sub>**図①-5**: 観測度数とポアソン期待値。χ² = 6.20（自由度4）。Clarkeの度数からの再計算（p = 0.88[^chisq]）もShawらの再現（p = 0.18）も同じ結論で、本記事の計算はShawらと一致した。</sub></sub>
 
 χ²検定の結果は **p = 0.18**。有意水準5%を大きく上回り、**統計的には「ポアソン分布に従っている」と言えそうだ**（正確には「従っていないとは言えない」）。
@@ -89,7 +89,7 @@ Clarkeの方法には一つの死角がある。**マス目の度数分布は「
 
 「極端な話」では済まさずに、実際に作って確かめてみよう。実測のマスごと度数（0が237マス、1が189マス、…、5が1マス）を**多重集合としてそのまま保ったまま**、ヒット数の多いマスを東の列から順に詰め直した「反例データ」を構成する。度数分布が同一なので、χ²は定義上まったく同じ値（p = 0.18）を返す。
 
-![度数分布が同一で配置だけ異なる反例](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/02_mi/fig2_adversarial.png)
+![度数分布が同一で配置だけ異なる反例](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/02_mi/fig2_adversarial.png?v=20261231a)
 <sub><sub>**図②-0**: 上が実測、下が同じ度数を東に寄せた反例。χ²（度数）はどちらも p = 0.18 で区別できないが、位置を見るJSDは反例を p < 0.0001 で棄却する（B = 10,000、構成と検定のコードは `article/02_mi/adversarial.py`。実測のJSD p値が後述の0.0025とわずかに違うのは独立のモンテカルロ実行による誤差）。</sub></sub>
 
 これほど露骨に偏っていてもχ²の値は1ビットも動かない——「度数分布は並びを捨てている」とはこういう意味だ。
@@ -100,10 +100,10 @@ Clarkeの方法には一つの死角がある。**マス目の度数分布は「
 - 「完全ランダムなら期待される密度の地図」との乖離を**ジェンセン・シャノン・ダイバージェンス（JSD）**で測る。JSDは「空間位置」×「実測か理論か」という2変数の**相互情報量**に一致する[^jsdmi]
 - その乖離が偶然の範囲か、モンテカルロ・シミュレーション10,000回で判定する
 
-![実測KDE密度と帰無密度の比較](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/02_mi/fig2_kde_maps.png)
+![実測KDE密度と帰無密度の比較](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/02_mi/fig2_kde_maps.png?v=20261231a)
 <sub><sub>**図②-1**: 実測のKDE密度（上）と一様帰無の期待密度（中）。下段は後述する大域トレンド成分。</sub></sub>
 
-![帰無分布と観測統計量](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/02_mi/fig2_null_dist.png)
+![帰無分布と観測統計量](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/02_mi/fig2_null_dist.png?v=20261231a)
 <sub><sub>**図②-2**: シミュレーション10,000回の帰無分布と実測値。</sub></sub>
 
 結果は **p = 0.0025**。χ²では「ランダムと区別がつかない」（p = 0.18）のに、位置まで見ると**一様ランダムでは説明できない偏りが検出される**。
@@ -116,15 +116,15 @@ Clarkeの方法には一つの死角がある。**マス目の度数分布は「
 
 逆に言えば、χ²という手法自体が悪いわけでもない。同じ532発を「列ごとの合計」で集計し直してχ²にかけると、東西方向の偏りは p = 0.008 でちゃんと検出できる（南北方向は p = 0.15 で検出されない）。**捨てていたのは手法ではなく、集計の設計だった**。
 
-![列・行の周辺和に対するχ²検定](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/02_mi/fig2_marginals.png)
+![列・行の周辺和に対するχ²検定](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/02_mi/fig2_marginals.png?v=20261231a)
 <sub><sub>**図②-3**: 同じマス目集計を、列（東西36本）と行（南北16本）の合計に潰してそれぞれ一様性のχ²検定にかけたもの。東西方向だけが棄却され、JSDが検出した勾配の向きと一致する。</sub></sub>
 
 図①-5と同じ流儀で、この周辺和の度数分布をポアソン期待値と見比べることもできる。列の合計はランダムならPoisson(λ=532/36≈14.8)、行の合計はPoisson(λ=532/16≈33.3)に従うはずだ。
 
-![列合計の度数分布とポアソン期待値](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/02_mi/fig2_marginal_poisson_cols.png)
+![列合計の度数分布とポアソン期待値](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/02_mi/fig2_marginal_poisson_cols.png?v=20261231a)
 <sub><sub>**図②-4**: 列合計（東西方向36本）の度数分布。25発・27発といった裾の列がポアソン期待からはみ出しており、散らばりが大きい（分散指数1.66）。</sub></sub>
 
-![行合計の度数分布とポアソン期待値](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/02_mi/fig2_marginal_poisson_rows.png)
+![行合計の度数分布とポアソン期待値](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/02_mi/fig2_marginal_poisson_rows.png?v=20261231a)
 <sub><sub>**図②-5**: 行合計（南北方向16本）の度数分布。本数が16本と少ないため凸凹してはいるが、ポアソン期待とおおむね整合する（分散指数1.37、χ² p = 0.15）。</sub></sub>
 
 マス単位（図①-5）では分散指数0.999と完璧にポアソン的だったのに、**東西方向に束ねた途端に過分散（1.66）が現れる**。緩やかな勾配は、細かく切ると各マスの期待値の差として薄まって見えなくなるが、勾配の向きに沿って束ねると分散として浮かび上がる——集計の設計がすべて、ということがここからも見える。
