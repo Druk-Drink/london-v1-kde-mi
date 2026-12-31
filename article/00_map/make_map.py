@@ -257,8 +257,7 @@ th = np.linspace(0, 2 * np.pi, 120)
 ax.plot(gx + 450 * np.cos(th), gy + 450 * np.sin(th), color="#B3261E", lw=2.2,
         ls=(0, (4, 2)), zorder=6)
 ax.annotate(
-    "グリニッジ駅周辺
-（半径300 mに6発・後述）",
+    "グリニッジ駅周辺（半径300 mに6発・後述）",
     xy=(gx + 320, gy + 320), xytext=(gx + 2600, gy + 2300),
     fontsize=10, fontweight="bold", color="#B3261E", ha="left", va="bottom", zorder=7,
     arrowprops=dict(arrowstyle="-", color="#B3261E", lw=1.6),
