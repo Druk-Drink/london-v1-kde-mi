@@ -7,7 +7,7 @@
 
 1944年から45年にかけて、ロンドンにはV-1だけで2,300発以上（発射数は約1万発）、V-2も数百発が落ちた[^counts]。LCCの被害地図から復元された着弾点を、現代の地図に重ねてみる。
 
-![ロンドンに落ちたV-1・V-2の着弾点地図](https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/4050635/8adcf06d-14c6-4f38-9384-d6d73e4dbdc9.png)
+![ロンドンに落ちたV-1・V-2の着弾点地図](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/00_map/fig0_v1v2_map_landmarks.png)
 <sub><sub>**図⓪**: ロンドン・カウンティ議会（LCC）の爆撃被害地図から復元された着弾点[^data]。青がV-1（887件）、赤がV-2（119件）。タワーブリッジとビッグベンの写真は場所のイメージをつかむための目印であり、これらの建物に着弾したという意味ではない。写真: Tower Bridge © Diliff, Big Ben © Lisboaff（Wikimedia Commons, CC BY-SA 3.0）</sub></sub>
 
 ロンドン市民の間ではこう噂された——「**狙われている地区がある**」。同じ場所の近くに何発も落ちるからだ。

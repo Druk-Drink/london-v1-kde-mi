@@ -251,5 +251,18 @@ ax.set_xlim(ax0, ax1)
 ax.set_ylim(ay0, ay1)
 ax.set_axis_off()
 fig.tight_layout(pad=0.3)
+# グリニッジ駅周辺クラスター（半径300mに6発）の位置を指し示す
+gx, gy = 537810.0, 177330.0
+th = np.linspace(0, 2 * np.pi, 120)
+ax.plot(gx + 450 * np.cos(th), gy + 450 * np.sin(th), color="#B3261E", lw=2.2,
+        ls=(0, (4, 2)), zorder=6)
+ax.annotate(
+    "グリニッジ駅周辺
+（半径300 mに6発・後述）",
+    xy=(gx + 320, gy + 320), xytext=(gx + 2600, gy + 2300),
+    fontsize=10, fontweight="bold", color="#B3261E", ha="left", va="bottom", zorder=7,
+    arrowprops=dict(arrowstyle="-", color="#B3261E", lw=1.6),
+    bbox=dict(facecolor="white", alpha=0.9, edgecolor="none", boxstyle="round,pad=0.3"),
+)
 fig.savefig(OUT / "fig0_v1v2_map_landmarks.png", bbox_inches="tight")
 print("saved: fig0_v1v2_map_landmarks.png")
