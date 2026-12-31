@@ -61,3 +61,42 @@ ax.set_xlim(x0, x1); ax.set_ylim(y0, y1); ax.set_axis_off()
 fig.tight_layout(pad=0.3)
 fig.savefig(OUT / "fig0_cluster_zoom.png", bbox_inches="tight")
 print(f"saved: fig0_cluster_zoom.png（表示範囲内 {m.sum()} 発）")
+
+
+# --- 対照: ほぼ同じ市街地なのにV-1が1発もない空白地帯（同じ縮尺） ---
+# 検定領域内でV-1から最も遠い地点（最近傍808m）: サウス・バーモンジー周辺
+ex, ey = 533500.0, 178750.0
+x0e, x1e, y0e, y1e = ex - R, ex + R, ey - R * 0.72, ey + R * 0.72
+img2 = fetch_basemap_bng(x0e, x1e, y0e, y1e, to_ll, zoom=16, px_per_m=0.6)
+m2 = (v1[:, 0] >= x0e) & (v1[:, 0] < x1e) & (v1[:, 1] >= y0e) & (v1[:, 1] < y1e)
+pts2 = v1[m2]
+
+fig, ax = plt.subplots(figsize=(10, 10 * (y1e - y0e) / (x1e - x0e)), dpi=200)
+ax.imshow(img2, extent=[x0e, x1e, y0e, y1e], origin="upper")
+if len(pts2):
+    ax.scatter(pts2[:, 0], pts2[:, 1], s=180, c=V1_COLOR, edgecolors="white",
+               linewidths=1.6, alpha=0.9, zorder=3)
+th = np.linspace(0, 2 * np.pi, 200)
+ax.plot(ex + 500 * np.cos(th), ey + 500 * np.sin(th), color="#B3261E", lw=2,
+        ls=(0, (5, 3)), zorder=4)
+ax.text(ex, ey, "半径 500 m に 0 発", color="#B3261E", fontsize=13,
+        fontweight="bold", ha="center", va="center", zorder=5,
+        bbox=dict(facecolor="white", alpha=0.9, edgecolor="none", boxstyle="round,pad=0.35"))
+ax.text(
+    0.012, 0.97, "オールド・ケント・ロード周辺（グリニッジの西 約4 km）",
+    transform=ax.transAxes, fontsize=14, fontweight="bold", color=INK, va="top",
+    bbox=dict(facecolor="white", alpha=0.88, edgecolor="none", boxstyle="round,pad=0.35"),
+)
+sx, sy = x0e + (x1e - x0e) * 0.04, y0e + (y1e - y0e) * 0.06
+ax.plot([sx, sx + 200], [sy, sy], color=INK, lw=3, solid_capstyle="butt")
+ax.text(sx, sy + (y1e - y0e) * 0.015, "200 m", fontsize=10, color=INK)
+ax.text(
+    0.998, 0.004,
+    "地図: © OpenStreetMap contributors (ODbL) / データ: Shaw & Shaw, Zenodo (CC-BY 4.0)",
+    transform=ax.transAxes, fontsize=7.5, color="#555", ha="right", va="bottom",
+    bbox=dict(facecolor="white", alpha=0.8, edgecolor="none", boxstyle="round,pad=0.2"),
+)
+ax.set_xlim(x0e, x1e); ax.set_ylim(y0e, y1e); ax.set_axis_off()
+fig.tight_layout(pad=0.3)
+fig.savefig(OUT / "fig0_empty_zoom.png", bbox_inches="tight")
+print(f"saved: fig0_empty_zoom.png（表示範囲内 {m2.sum()} 発）")

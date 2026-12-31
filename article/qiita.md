@@ -17,6 +17,13 @@
 ![グリニッジ駅周辺のV-1着弾ズームアップ](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/00_map/fig0_cluster_zoom.png)
 <sub><sub>グリニッジ駅周辺のズームアップ。青がV-1着弾点。地図: © OpenStreetMap contributors (ODbL) / データ: Shaw & Shaw, Zenodo (CC-BY 4.0)</sub></sub>
 
+一方で、そこから西へ4 kmほどのオールド・ケント・ロード周辺には、同じ縮尺で見ても半径500 mに1発も落ちていない場所がある。
+
+![オールド・ケント・ロード周辺の空白地帯ズームアップ](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/00_map/fig0_empty_zoom.png)
+<sub><sub>同じ縮尺のズームアップ。この円の中にV-1の記録はない。地図: © OpenStreetMap contributors (ODbL) / データ: Shaw & Shaw, Zenodo (CC-BY 4.0)</sub></sub>
+
+密に落ちた場所と、まったく落ちていない場所。この差は「狙い」なのか、それとも偶然でも起きることなのか。
+
 
 この噂に統計で答えたのが、保険数理士のR. D. Clarkeだ。1946年、わずか1ページの論文で[^clarke]。
 
