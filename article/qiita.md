@@ -15,7 +15,7 @@
 ![Clarke (1946) "An Application of the Poisson Distribution" 全文](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/01_clarke/clarke1946_paper.png)
 <sub>Clarke (1946) "An Application of the Poisson Distribution", *Journal of the Institute of Actuaries*, 72, 481。本文・数式・結果の表まで含めてこれで全部である。</sub>
 
-Clarkeの結論: 度数はポアソン分布と「実にきれいに一致」し（χ² = 1.17、自由度4）、**狙い撃ち（クラスター）仮説を支持する根拠はなかった**。「狙われている」という実感は、ランダムが生むムラだった。
+彼の結論は、**狙い撃ち（クラスター）仮説を支持する根拠はなかった**。
 
 本記事ではこの古典を実データ・実座標で再現し（①）、さらに現代の道具（カーネル密度推定と情報理論）で同じデータを検定し直す（②）。
 
