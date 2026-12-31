@@ -3,7 +3,7 @@
 | ファイル | 内容 | Qiita記事 | 状態 |
 |---|---|---|---|
 | `qiita_part1.md` | 第1部: Clarke (1946) の再現 | [限定共有 985b2570…](https://qiita.com/LocationTech/private/985b2570a3c3928793f7) | 推敲中 |
-| `qiita_part2.md` | 第2部: KDE＋相互情報量による再検定 | （未投稿） | ドラフト |
+| `qiita_part2.md` | 第2部: KDE＋相互情報量による再検定 | [限定共有 4b8f942d…](https://qiita.com/LocationTech/private/4b8f942dc17514b74435) | 推敲中 |
 | `draft.md` | 分割前の旧統合ドラフト | — | アーカイブ |
 
 ## 運用ルール
