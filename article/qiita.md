@@ -2,6 +2,9 @@
 
 1944年、ロンドンには音もなく降ってくる兵器があった。弾道ミサイルV-2だ。超音速で落ちてくるため、爆発音が聞こえたときにはもう着弾している。警報も回避も意味がない。
 
+![V-1の直撃を受けたCleverly Estate（1945年）](https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Cleverly_estate_after_a_direct_hit_from_a_V1_rocket%2C_1945_%286841305380%29.jpg/1280px-Cleverly_estate_after_a_direct_hit_from_a_V1_rocket%2C_1945_%286841305380%29.jpg)
+<sub>V兵器（V-1飛行爆弾）の直撃を受けた集合住宅 Cleverly Estate（ロンドン西部 Shepherd's Bush、1945年）。この一撃で住民30人が亡くなった。写真: © PeabodyLDN（[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cleverly_estate_after_a_direct_hit_from_a_V1_rocket,_1945_(6841305380).jpg), CC BY 2.0）</sub>
+
 ロンドン市民の間ではこう噂された——「**狙われている地区がある**」。同じ場所の近くに何発も落ちるからだ。
 
 ![ロンドンに落ちたV-1・V-2の着弾点地図](https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/4050635/8adcf06d-14c6-4f38-9384-d6d73e4dbdc9.png)
