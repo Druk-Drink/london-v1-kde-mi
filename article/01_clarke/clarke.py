@@ -113,29 +113,30 @@ fig.tight_layout(pad=0.3)
 fig.savefig(OUT / "fig1_aoi_map.png", bbox_inches="tight")
 print("saved: fig1_aoi_map.png")
 
-# --- 図2: グリッド度数（実測 vs 一様ランダム1回） ---
+# --- 図2: 一様ランダム532発のシミュレーション2回（ランダム＝均等ではない） ---
 rng = np.random.default_rng(1946)
-rand_pts = REGION_A.sample_uniform(n, rng)
-rix = ((rand_pts[:, 0] - REGION_A.xmin) // REGION_A.cell).astype(int)
-riy = ((rand_pts[:, 1] - REGION_A.ymin) // REGION_A.cell).astype(int)
-rcounts = np.zeros_like(counts)
-np.add.at(rcounts, (riy, rix), 1)
+sims = []
+for _ in range(2):
+    rand_pts = REGION_A.sample_uniform(n, rng)
+    rix = ((rand_pts[:, 0] - REGION_A.xmin) // REGION_A.cell).astype(int)
+    riy = ((rand_pts[:, 1] - REGION_A.ymin) // REGION_A.cell).astype(int)
+    rc = np.zeros_like(counts)
+    np.add.at(rc, (riy, rix), 1)
+    sims.append(rc)
 
-vmax = max(counts.max(), rcounts.max())
-# クイズ形式: どちらが実測か当てさせる（実測はB。本文キャプションで種明かし）
-panels = [("A", rcounts), ("B", counts)]
+vmax = max(s.max() for s in sims)
 fig, axes = plt.subplots(2, 1, figsize=(10, 5.8), dpi=200)
 fig.suptitle(
-    f"片方は実測のV-1着弾（{n}発）、片方は完全ランダム。どちらが実測？",
+    f"完全ランダムに{n}発ばらまくシミュレーションを2回やると…",
     fontsize=13, x=0.44, y=0.98,
 )
-for ax, (lab, c) in zip(axes, panels):
+for ax, (lab, c) in zip(axes, [("シミュレーション 1回目", sims[0]), ("シミュレーション 2回目", sims[1])]):
     im = ax.imshow(c, origin="lower", cmap=SEQ_CMAP, vmin=0, vmax=vmax, aspect="equal")
-    ax.set_title(lab, fontsize=13, fontweight="bold", loc="left")
+    ax.set_title(lab, fontsize=11.5, fontweight="bold", loc="left")
     ax.set_xticks([])
     ax.set_yticks([])
 cbar = fig.colorbar(im, ax=axes, shrink=0.85, pad=0.015)
-cbar.set_label("0.25 km²マスごとのヒット数（5+は飽和）", fontsize=9)
+cbar.set_label("0.25 km²マスごとのヒット数", fontsize=9)
 fig.savefig(OUT / "fig1_grid_counts.png", bbox_inches="tight")
 print("saved: fig1_grid_counts.png")
 
