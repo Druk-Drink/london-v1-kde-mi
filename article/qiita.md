@@ -18,18 +18,19 @@
 <sub><sub>グリニッジ駅周辺のズームアップ。青がV-1着弾点。地図: © OpenStreetMap contributors (ODbL) / データ: Shaw & Shaw, Zenodo (CC-BY 4.0)</sub></sub>
 
 
-これに統計で答えた人がいる。1946年にわずか1ページの論文で保険数理士Clarke が答えた[^clarke]。
+この噂に統計で答えたのが、保険数理士のR. D. Clarkeだ。1946年、わずか1ページの論文で[^clarke]。
 
 ![Clarke (1946) "An Application of the Poisson Distribution" 全文](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/01_clarke/clarke1946_paper.png)
 <sub><sub>Clarke (1946) "An Application of the Poisson Distribution", *Journal of the Institute of Actuaries*, 72, 481。本文・数式・結果の表まで含めてこれで全部である。</sub></sub>
 
 彼の結論は、**狙い撃ち（クラスター）仮説を支持する根拠はない**、というものだった。
 
-本記事ではこの古典を実データ・実座標で再現し（①）、さらに現代の道具（カーネル密度推定と情報理論）で同じデータを検定し直す（②）。
 
 ## この記事の問い
 
-> **「ランダムかどうか」は、統計的には何を検定することなのか。** 1946年の方法（度数のχ²検定）と現代の方法（KDE＋相互情報量）で、同じデータへの答えは同じになるのか。
+**「ランダムかどうか」は、統計的には何を検定することなのか。** そして、1946年の方法（度数のχ²検定）と現代の方法（KDE＋相互情報量）では、同じデータへの答えは同じになるのか。
+
+本記事ではこの古典を実データ・実座標で再現し（①）、さらに現代の道具（カーネル密度推定と情報理論）で同じデータを検定し直す（②）。
 
 結論を先に言うと——**答えは同じにならない。そしてそれはどちらかが間違っているからではない**。
 
