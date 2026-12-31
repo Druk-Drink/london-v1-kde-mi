@@ -12,6 +12,11 @@
 
 ロンドン市民の間ではこう噂された——「**狙われている地区がある**」。同じ場所の近くに何発も落ちるからだ。
 
+例えばグリニッジ駅の周辺。駅をはさんだ半径300 mの円の中に、V-1が6発落ちている（LCC地図の162ページには、駅のすぐ脇に並んだ着弾が記録されている）。これを見れば「鉄道が狙われている」と考えるのが自然だろう。
+
+![グリニッジ駅周辺のV-1着弾ズームアップ](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/00_map/fig0_cluster_zoom.png)
+<sub><sub>グリニッジ駅周辺のズームアップ。青がV-1着弾点。地図: © OpenStreetMap contributors (ODbL) / データ: Shaw & Shaw, Zenodo (CC-BY 4.0)</sub></sub>
+
 
 これに統計で答えた人がいる。1946年にわずか1ページの論文で保険数理士Clarke が答えた[^clarke]。
 
