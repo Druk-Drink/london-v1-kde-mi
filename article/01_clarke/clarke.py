@@ -206,3 +206,18 @@ ax.set_axis_off()
 fig.tight_layout(pad=0.3)
 fig.savefig(OUT / "fig1_aoi_counts_map.png", bbox_inches="tight")
 print("saved: fig1_aoi_counts_map.png")
+
+# --- 図3b: 観測度数のみ（ポアソン期待値なし） ---
+fig, ax = plt.subplots(figsize=(8, 4.2), dpi=200)
+ax.bar(ks, obs_freq, 0.6, color="#4A90C4", zorder=2, edgecolor="white", linewidth=0.5)
+for k, o in zip(ks, obs_freq):
+    ax.text(k, o + 4, str(int(o)), ha="center", fontsize=9, color=INK)
+ax.set_xticks(ks, ["0", "1", "2", "3", "4", "5+"])
+ax.set_xlabel("マス内のV-1ヒット数 k")
+ax.set_ylabel("マス数")
+ax.set_title("観測された度数分布（532発・576マス）", fontsize=12, loc="left")
+ax.spines[["top", "right"]].set_visible(False)
+ax.grid(axis="y", color="#E3E0D8", lw=0.7, zorder=0)
+fig.tight_layout()
+fig.savefig(OUT / "fig1_freq_obs.png", bbox_inches="tight")
+print("saved: fig1_freq_obs.png")

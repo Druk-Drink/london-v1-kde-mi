@@ -71,12 +71,17 @@ Clarkeのアイデアは驚くほどシンプルだ——**ランダムなら着
 ![マスごとのヒット数](https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/4050635/a9b21427-f229-42cd-aa32-fedb7c317f7b.png)
 <sub><sub>**図①-4**: マスごとのヒット数（0のマスは塗りなし）。</sub></sub>
 
+数えた結果を度数分布（0発のマスが何個、1発のマスが何個、…）にまとめると、こうなる。
+
+![観測された度数分布](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/01_clarke/fig1_freq_obs.png?v=20261231a)
+<sub><sub>**図①-5**: マスごとのヒット数の度数分布。</sub></sub>
+
 #### ポアソン分布と比べる
 
 532発を576マスで割ると、1マスあたり平均 λ = 532/576 ≈ 0.92発。ランダムなら、ヒット数の度数分布はポアソン分布[^textbook] Poisson(0.92) に従い、「k発落ちたマスがいくつあるはずか」が理論値として計算できる。実測と比べる。
 
 ![観測度数とポアソン期待値の比較](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/01_clarke/fig1_poisson.png?v=20261231a)
-<sub><sub>**図①-5**: 観測度数とポアソン期待値。χ² = 6.20（自由度4）。Clarkeの度数からの再計算（p = 0.88[^chisq]）もShawらの再現（p = 0.18）も同じ結論で、本記事の計算はShawらと一致した。</sub></sub>
+<sub><sub>**図①-6**: 観測度数とポアソン期待値。χ² = 6.20（自由度4）。Clarkeの度数からの再計算（p = 0.88[^chisq]）もShawらの再現（p = 0.18）も同じ結論で、本記事の計算はShawらと一致した。</sub></sub>
 
 χ²検定の結果は **p = 0.18**。有意水準5%を大きく上回り、**統計的には「ポアソン分布に従っている」と言えそうだ**（正確には「従っていないとは言えない」）。
 
