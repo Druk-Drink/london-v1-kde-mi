@@ -91,9 +91,9 @@ print(f"JSD: 実測 T={t_obs:.4f} p={pval(t_obs):.4f} / 反例 T={t_adv:.4f} p={
 
 # --- 図 ---
 vmax = counts.max()
-fig, axes = plt.subplots(2, 1, figsize=(10, 6.2), dpi=200)
+fig, axes = plt.subplots(2, 1, figsize=(10, 6.2), dpi=200, layout="constrained")
 fig.suptitle("度数分布（0が237マス, 1が189マス, …）は完全に同一。並べ方だけ変えると——",
-             fontsize=12.5, x=0.44, y=0.985)
+             fontsize=12.5)
 def fmt_p(p):
     return "p < 0.0001" if p <= 1 / (B + 1) + 1e-12 else f"p = {p:.4f}"
 
@@ -102,9 +102,11 @@ for ax, c, lab, pj in [
     (axes[1], adv, "同じ度数を東に寄せた反例", res["p_jsd_adv"]),
 ]:
     im = ax.imshow(c, origin="lower", cmap="Blues", vmin=0, vmax=vmax, aspect="equal")
-    ax.set_title(
-        f"{lab}　χ²(度数) p = {p_obs:.2f}　/　JSD(位置) {fmt_p(pj)}",
-        fontsize=10.5, loc="left",
+    ax.set_title(lab, fontsize=11, loc="left", fontweight="bold")
+    ax.text(
+        0.012, 0.95, f"χ²(度数) p = {p_obs:.2f}   JSD(位置) {fmt_p(pj)}",
+        transform=ax.transAxes, fontsize=9.5, va="top", color="#20242A", zorder=5,
+        bbox=dict(facecolor="white", alpha=0.9, edgecolor="none", boxstyle="round,pad=0.25"),
     )
     ax.set_xticks([]); ax.set_yticks([])
 cbar = fig.colorbar(im, ax=axes, shrink=0.85, pad=0.015)
