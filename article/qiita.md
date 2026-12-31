@@ -4,11 +4,10 @@
 
 ロンドン市民の間ではこう噂された——「**狙われている地区がある**」。同じ場所の近くに何発も落ちるからだ。
 
-これに統計で答えた人がいる。保険数理士 R. D. Clarke が1946年に書いた、わずか1ページの論文だ[^clarke]。本記事ではこの古典を実データ・実座標で再現し（①）、さらに現代の道具（カーネル密度推定と情報理論）で同じデータを検定し直す（②）。
+![ロンドンに落ちたV-1・V-2の着弾点地図](https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/4050635/8adcf06d-14c6-4f38-9384-d6d73e4dbdc9.png)
+<sub>**図⓪**: ロンドン・カウンティ議会（LCC）の爆撃被害地図から復元された着弾点[^data]。青がV-1（887件）、赤がV-2（119件）。写真: Tower Bridge © Diliff, Big Ben © Lisboaff（Wikimedia Commons, CC BY-SA 3.0）</sub>
 
-![ロンドンに落ちたV-1・V-2の着弾点地図](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/00_map/fig0_v1v2_map.png)
-
-<sub>**図⓪**: ロンドン・カウンティ議会（LCC）の爆撃被害地図から復元された着弾点[^data]。青がV-1飛行爆弾887件、赤がV-2ロケット119件。</sub>
+これに統計で答えた人がいる。1946年にわずか1ページの論文で保険数理士Clarke が答えた[^clarke]。本記事ではこの古典を実データ・実座標で再現し（①）、さらに現代の道具（カーネル密度推定と情報理論）で同じデータを検定し直す（②）。
 
 ## この記事の問い
 
@@ -18,7 +17,7 @@
 
 ## ① Clarke (1946) の再現: 「爆弾はポアソン分布に従う」
 
-先に種明かしを一つ。Clarkeが検定したのは冒頭のV-2ではなく、**V-1飛行爆弾**のほうだ。V-1は数が多く（LCC境界内887件 vs V-2の119件）、統計に向く。本記事もまずV-1で追試する[^v1v2]。
+Clarkeが検定したのはV-2ではなく、**V-1飛行爆弾**のほうだ。数が多く（LCC境界内887件 vs V-2の119件）、統計に向くからである。本記事もまずV-1で追試する[^v1v2]。
 
 Clarkeがやったことは驚くほどシンプルだ。
 
@@ -29,44 +28,38 @@ Clarkeがやったことは驚くほどシンプルだ。
 
 ポアソン分布は「一定期間（面積）あたりの稀な事象の回数」が従う分布で、統計学の教科書の定番だ[^textbook]。532発を576マスにランダムにばらまくと、1マスあたり平均 λ = 532/576 ≈ 0.92発。このとき「k発落ちるマスの数」の理論値が計算できる。
 
+**1. 144 km²の領域を選ぶ**
+
 原論文には地図が1枚もない（場所は「南ロンドン」としか書かれていない）。なので、まず検定対象の領域を地図で見てみよう。Shaw & Shaw (2019)[^shaw] が公開した座標データを使う。
 
 ![V-1・V-2着弾点とClarke流の検定領域](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/00_map/fig0_v1v2_map_aoi.png)
-
 <sub>**図①-1**: 冒頭の地図に検定領域（破線）を重ねたもの。この矩形の中をさらに拡大して、検定対象のV-1を見る。</sub>
 
-![Clarke流の検定対象領域（南ロンドン144km²）とV-1着弾点](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/01_clarke/fig1_aoi_map.png)
+**2. マス目576個に切る**
 
-<sub>**図①-2**: 検定対象の南ロンドン矩形（18 km × 8 km）を0.5 km四方のマス目576個に分割したもの。赤が対象の532発。</sub>
+![検定領域を576マスに分割](https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/4050635/b1cacf30-702b-4720-880d-433896b8234e.png)
+<sub>**図①-2**: 144 km²を0.5 km四方の576マスに分割。赤が検定対象の532発。</sub>
 
-マスごとに数えて色を塗ると、こうなる。
+**3. 各マスに落ちたV-1の数を数える**
 
-![地図上のマスごとヒット数](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/01_clarke/fig1_aoi_counts_map.png)
-
+![マスごとのヒット数](https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/4050635/a9b21427-f229-42cd-aa32-fedb7c317f7b.png)
 <sub>**図①-3**: マスごとのヒット数（0のマスは塗りなし）。</sub>
 
-ここでクイズ。この集計を地図なしで並べたのが次の図だが、**片方は実測、片方は本当にランダムに532発ばらまいたシミュレーション**だ。どちらが実測か、わかるだろうか。
+**4. 完全にランダムなら度数はポアソン分布に従うはず**
+
+ここでクイズ。マス目ごとに数えて色を塗ったものが次の図だが、**片方は実測、片方は本当にランダムに532発ばらまいたシミュレーション**だ。どちらが実測か、わかるだろうか。
 
 ![実測のマスごとヒット数 vs 完全ランダムのシミュレーション](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/01_clarke/fig1_grid_counts.png)
+<sub>**図①-4**: どちらにも「濃いマスの連なり」や「空白地帯」がある。</sub>
 
-<sub>**図①-4**: どちらにも「濃いマスの連なり」や「空白地帯」がある。答えは**Bが実測**。人間の目は、ランダムの中にもパターンを見てしまう。</sub>
+答えは**Bが実測**。人間の目は、ランダムの中にもパターンを見てしまう。
 
-度数分布を理論値と比べると:
-
-| マス内のヒット数 k | 期待マス数（ポアソン） | 観測マス数 |
-|---:|---:|---:|
-| 0 | 228.72 | 237 |
-| 1 | 211.25 | 189 |
-| 2 | 97.56 | 115 |
-| 3 | 30.03 | 28 |
-| 4 | 6.94 | 6 |
-| 5以上 | 1.51 | 1 |
+観測マス数の度数分布を理論値（λ = 532/576 ≈ 0.924発）と比べても
 
 ![観測度数とポアソン期待値の比較](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/01_clarke/fig1_poisson.png)
-
 <sub>**図①-5**: χ² = 6.20（自由度4）、**p = 0.18**。「ポアソン分布と区別がつかない」、すなわち**度数の上では狙い撃ちの証拠はない**。Clarkeの度数からの再計算（p = 0.88[^chisq]）もShawらの再現（p = 0.18）も同じ結論で、本記事の計算はShawらと一致した。</sub>
 
-ここまでが1946年の答えだ。「同じ地区に何発も落ちる」のは、ランダムでも普通に起きる——同じ販売枚数の宝くじ売り場でも、高額当選が続けて出る売り場が偶然現れるのと同じ理屈である。
+ここまでが1946年の答えである。**「同じ地区に何発も落ちる」ことは、ランダムでも普通に起きる**、ということである。
 
 ## ② では、マス目の「並び」まで見たら？ — 相互情報量による検証
 
@@ -79,12 +72,12 @@ Clarkeの方法には一つの死角がある。**マス目の度数分布は「
 - その乖離が偶然の範囲か、モンテカルロ・シミュレーション10,000回で判定する
 
 ![実測KDE密度と帰無密度の比較](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/02_mi/fig2_kde_maps.png)
-
-<sub>**図②-1**: 実測のKDE密度（上）と一様帰無の期待密度（中）。</sub>
+<sub>**図②-1**: 実測のKDE密度（上）と一様帰無の期待密度（中）。下段は後述する大域トレンド成分。</sub>
 
 ![帰無分布と観測統計量](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/02_mi/fig2_null_dist.png)
+<sub>**図②-2**: シミュレーション10,000回の帰無分布と実測値。</sub>
 
-<sub>**図②-2**: シミュレーション10,000回の帰無分布と実測値。結果は **p = 0.0025**。χ²では「ランダムと区別がつかない」（p = 0.18）のに、位置まで見ると**一様ランダムでは説明できない偏りが検出される**。</sub>
+結果は **p = 0.0025**。χ²では「ランダムと区別がつかない」（p = 0.18）のに、位置まで見ると**一様ランダムでは説明できない偏りが検出される**。
 
 この結果はバンド幅の選び方に依存しない（250 m〜2,000 mの4水準すべてで p < 0.05）[^sens]。
 
@@ -109,6 +102,19 @@ Clarkeの方法には一つの死角がある。**マス目の度数分布は「
 
 コードとデータはGitHubで公開している: https://github.com/Druk-Drink/london-v1-kde-mi
 
+## エピローグ
+
+ロンドンに落ちたV-2の技術は、戦後そのまま米ソの宇宙開発の土台になった。帝国戦争博物館（IWM）はこう記している。
+
+> The scientists and engineers responsible for V2 went on to play key roles in the post-war space programmes of the United States and Soviet Union. In particular, the V2's chief designer was rocket scientist Wernher von Braun, who would go on to design rockets for the United States military. [...] In 1969, a rocket designed by von Braun carried American astronauts to the Moon.
+>
+> <sub>— Imperial War Museums, "[The V weapons](https://www.iwm.org.uk/history/second-world-war/bombing/v-weapons)"</sub>
+
+そして1946年——Clarkeがポアソン分布の論文を書いたその年に、ホワイトサンズで打ち上げられたV-2（13号機）が、人類初の宇宙からの地球の写真を撮っている。
+
+![宇宙から撮影された最初の地球の写真（V-2、1946年）](https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/4050635/b816e6ad-276c-480a-bb2e-881a35be5f6c.jpeg)
+<sub>**図③**: 1946年10月24日、V-2搭載カメラによる宇宙からの最初の地球写真。U.S. Army / White Sands Missile Range–Applied Physics Laboratory（[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:First_photo_from_space.jpg)、パブリックドメイン）</sub>
+
 ## 出典・ライセンス
 
 - 着弾点データ: Shaw, L. P. & Shaw, L. F. "V1 and V2 impact sites in London", Zenodo. doi:[10.5281/zenodo.14882695](https://doi.org/10.5281/zenodo.14882695), **CC-BY 4.0**
@@ -121,7 +127,7 @@ Clarkeの方法には一つの死角がある。**マス目の度数分布は「
 
 [^clarke]: Clarke, R. D. (1946)。本文は実質1ページ＋表1つ。保険会社Prudentialの数理士だが、Shawらによれば、この論文は彼が戦時中に航空機生産省のためにV-1の分布を分析した軍事情報業務を、暗に示したものだという。
 [^v1v2]: Clarke (1946) の原文は「flying-bomb attack」とだけ書いており、扱ったのはV-1の537発のみ。V-2（rocket）への言及は一度もない。V-2が「ランダムの恐怖」の象徴として語り継がれているのは、ピンチョンの小説『重力の虹』がClarkeのポアソン分布の逸話をV-2に重ねて描いたためで、Shaw & Shaw (2019) はこの取り違えを指摘した上で、V-2にClarke流の検定を初めて適用した（2025年の訂正版で「V-2はポアソン分布を棄却、p = 0.0077」）。V-2の統計的検証は少数データ（64発）の扱いが絡むため、本記事の続編で扱う。
-[^data]: LCC爆撃被害地図（190ページのA3資料）からShaw兄弟が手動で座標化したもの。地図は建物被害の記録が基礎のため、公園・水面などへの着弾は記録が薄い可能性がある点は留意。
+[^data]: LCC爆撃被害地図（190ページのA3資料）から[Shaw兄弟が手動で座標化したもの](https://www.google.com/maps/d/viewer?mid=1VwyxV_e_LAwzbyJPCAF-C7aCRVNA5W7N&ll=51.509018493447314%2C-0.05324588962980492&z=14)。地図は建物被害の記録が基礎のため、公園・水面などへの着弾は記録が薄い可能性がある点は留意。
 [^aoi]: Clarkeは領域の場所を「南ロンドン」としか書いておらず、座標は不明（当時は機密情報だった可能性がある）。ただし選定基準は書かれており、「基本確率（密度）がほぼ一定とみなせる領域」を選んだとしている。Shawらの再検証も同じ基準で代表的な144 km²の矩形を南ロンドンから選んでおり、本記事はそのShawらの矩形（補足解析に座標が明記されている）をそのまま使った。
 [^textbook]: 定番の解説としては東京大学出版会『統計学入門（基礎統計学I）』など。https://www.utp.or.jp/book/b300857.html （書影の転載は出版社の許諾が必要なため、リンクのみとする）
 [^shaw]: Shaw & Shaw (2019)。Clarkeの537発に対し本記事の矩形内は532発。ShawらはLCC地図がClarkeの使った領域全体を含まないと考え、同じ基準で自分たちの矩形を選び直しているため、両者は同一の領域とは限らない。
