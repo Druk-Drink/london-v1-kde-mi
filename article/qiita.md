@@ -5,17 +5,20 @@
 ![V-1の直撃を受けたCleverly Estate（1945年）](https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Cleverly_estate_after_a_direct_hit_from_a_V1_rocket%2C_1945_%286841305380%29.jpg/1280px-Cleverly_estate_after_a_direct_hit_from_a_V1_rocket%2C_1945_%286841305380%29.jpg)
 <sub>V兵器（V-1飛行爆弾）の直撃を受けた集合住宅 Cleverly Estate（ロンドン西部 Shepherd's Bush、1945年）。この一撃で住民30人が亡くなった。写真: © PeabodyLDN（[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cleverly_estate_after_a_direct_hit_from_a_V1_rocket,_1945_(6841305380).jpg), CC BY 2.0）</sub>
 
-ロンドン市民の間ではこう噂された——「**狙われている地区がある**」。同じ場所の近くに何発も落ちるからだ。
+こうした被害は一箇所にとどまらない。1944年から45年にかけて、V-1とV-2は合わせて1,000発以上がロンドンに降りそそいだ。LCCの被害地図から復元された着弾点を、現代の地図に重ねてみる。
 
 ![ロンドンに落ちたV-1・V-2の着弾点地図](https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/4050635/8adcf06d-14c6-4f38-9384-d6d73e4dbdc9.png)
 <sub>**図⓪**: ロンドン・カウンティ議会（LCC）の爆撃被害地図から復元された着弾点[^data]。青がV-1（887件）、赤がV-2（119件）。タワーブリッジとビッグベンの写真は場所のイメージをつかむための目印であり、これらの建物に着弾したという意味ではない。写真: Tower Bridge © Diliff, Big Ben © Lisboaff（Wikimedia Commons, CC BY-SA 3.0）</sub>
+
+ロンドン市民の間ではこう噂された——「**狙われている地区がある**」。同じ場所の近くに何発も落ちるからだ。
+
 
 これに統計で答えた人がいる。1946年にわずか1ページの論文で保険数理士Clarke が答えた[^clarke]。
 
 ![Clarke (1946) "An Application of the Poisson Distribution" 全文](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/01_clarke/clarke1946_paper.png)
 <sub>Clarke (1946) "An Application of the Poisson Distribution", *Journal of the Institute of Actuaries*, 72, 481。本文・数式・結果の表まで含めてこれで全部である。</sub>
 
-彼の結論は、**狙い撃ち（クラスター）仮説を支持する根拠はなかった**。
+彼の結論は、**狙い撃ち（クラスター）仮説を支持する根拠はない**、というものだった。
 
 本記事ではこの古典を実データ・実座標で再現し（①）、さらに現代の道具（カーネル密度推定と情報理論）で同じデータを検定し直す（②）。
 
@@ -27,7 +30,7 @@
 
 ## ① Clarke (1946) の再現: 「爆弾はポアソン分布に従う」
 
-Clarkeのアイデアは驚くほどシンプルだ——**ランダムならポアソン分布に従う。では、実データは？** これを4つの手順で確かめていく。なお、Clarkeが検定したのはV-2ではなく、数の多いV-1飛行爆弾のほうである[^v1v2]。
+Clarkeのアイデアは驚くほどシンプルだ——**ランダムなら着弾点はポアソン分布に従う。では、実データは？** これを4つの手順で確かめていく。なお、Clarkeが検定したのはV-2ではなく、数の多いV-1飛行爆弾のほうである[^v1v2]。
 
 #### 手順1. 南ロンドンから144 km²の領域を選ぶ[^aoi]
 
