@@ -254,14 +254,17 @@ fig.tight_layout(pad=0.3)
 # グリニッジ駅周辺クラスター（半径300mに6発）の位置を指し示す
 gx, gy = 537810.0, 177330.0
 th = np.linspace(0, 2 * np.pi, 120)
-ax.plot(gx + 450 * np.cos(th), gy + 450 * np.sin(th), color="#B3261E", lw=2.2,
-        ls=(0, (4, 2)), zorder=6)
+# 点の青/赤と被らない黒マーカー。白の下縁取りで視認性を確保
+ax.plot(gx + 500 * np.cos(th), gy + 500 * np.sin(th), color="white", lw=5.5, zorder=6)
+ax.plot(gx + 500 * np.cos(th), gy + 500 * np.sin(th), color=INK, lw=2.4,
+        ls=(0, (4, 2)), zorder=7)
 ax.annotate(
     "グリニッジ駅周辺（半径300 mに6発・後述）",
-    xy=(gx + 320, gy + 320), xytext=(gx + 2600, gy + 2300),
-    fontsize=10, fontweight="bold", color="#B3261E", ha="left", va="bottom", zorder=7,
-    arrowprops=dict(arrowstyle="-", color="#B3261E", lw=1.6),
-    bbox=dict(facecolor="white", alpha=0.9, edgecolor="none", boxstyle="round,pad=0.3"),
+    xy=(gx + 360, gy + 360), xytext=(gx + 2600, gy + 2400),
+    fontsize=10.5, fontweight="bold", color=INK, ha="left", va="bottom", zorder=8,
+    arrowprops=dict(arrowstyle="-", color=INK, lw=2.4,
+                    path_effects=[__import__("matplotlib.patheffects", fromlist=["w"]).withStroke(linewidth=5, foreground="white")]),
+    bbox=dict(facecolor="white", alpha=0.95, edgecolor=INK, lw=0.8, boxstyle="round,pad=0.3"),
 )
 fig.savefig(OUT / "fig0_v1v2_map_landmarks.png", bbox_inches="tight")
 print("saved: fig0_v1v2_map_landmarks.png")
