@@ -3,12 +3,12 @@
 1944年、ロンドンには音もなく降ってくる兵器があった。弾道ミサイルV-2だ。超音速で落ちてくるため、爆発音が聞こえたときにはもう着弾している。警報も回避も意味がない。
 
 ![V-1の直撃を受けたCleverly Estate（1945年）](https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Cleverly_estate_after_a_direct_hit_from_a_V1_rocket%2C_1945_%286841305380%29.jpg/1280px-Cleverly_estate_after_a_direct_hit_from_a_V1_rocket%2C_1945_%286841305380%29.jpg)
-<sub>V兵器（V-1飛行爆弾）の直撃を受けた集合住宅 Cleverly Estate（ロンドン西部 Shepherd's Bush、1945年）。この一撃で住民30人が亡くなった。写真: © PeabodyLDN（[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cleverly_estate_after_a_direct_hit_from_a_V1_rocket,_1945_(6841305380).jpg), CC BY 2.0）</sub>
+<sub><sub>V兵器（V-1飛行爆弾）の直撃を受けた集合住宅 Cleverly Estate（ロンドン西部 Shepherd's Bush、1945年）。この一撃で住民30人が亡くなった。写真: © PeabodyLDN（[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cleverly_estate_after_a_direct_hit_from_a_V1_rocket,_1945_(6841305380).jpg), CC BY 2.0）</sub></sub>
 
 1944年から45年にかけて、ロンドンにはV-1だけで2,300発以上（発射数は約1万発）、V-2も数百発が落ちた[^counts]。LCCの被害地図から復元された着弾点を、現代の地図に重ねてみる。
 
 ![ロンドンに落ちたV-1・V-2の着弾点地図](https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/4050635/8adcf06d-14c6-4f38-9384-d6d73e4dbdc9.png)
-<sub>**図⓪**: ロンドン・カウンティ議会（LCC）の爆撃被害地図から復元された着弾点[^data]。青がV-1（887件）、赤がV-2（119件）。タワーブリッジとビッグベンの写真は場所のイメージをつかむための目印であり、これらの建物に着弾したという意味ではない。写真: Tower Bridge © Diliff, Big Ben © Lisboaff（Wikimedia Commons, CC BY-SA 3.0）</sub>
+<sub><sub>**図⓪**: ロンドン・カウンティ議会（LCC）の爆撃被害地図から復元された着弾点[^data]。青がV-1（887件）、赤がV-2（119件）。タワーブリッジとビッグベンの写真は場所のイメージをつかむための目印であり、これらの建物に着弾したという意味ではない。写真: Tower Bridge © Diliff, Big Ben © Lisboaff（Wikimedia Commons, CC BY-SA 3.0）</sub></sub>
 
 ロンドン市民の間ではこう噂された——「**狙われている地区がある**」。同じ場所の近くに何発も落ちるからだ。
 
@@ -16,7 +16,7 @@
 これに統計で答えた人がいる。1946年にわずか1ページの論文で保険数理士Clarke が答えた[^clarke]。
 
 ![Clarke (1946) "An Application of the Poisson Distribution" 全文](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/01_clarke/clarke1946_paper.png)
-<sub>Clarke (1946) "An Application of the Poisson Distribution", *Journal of the Institute of Actuaries*, 72, 481。本文・数式・結果の表まで含めてこれで全部である。</sub>
+<sub><sub>Clarke (1946) "An Application of the Poisson Distribution", *Journal of the Institute of Actuaries*, 72, 481。本文・数式・結果の表まで含めてこれで全部である。</sub></sub>
 
 彼の結論は、**狙い撃ち（クラスター）仮説を支持する根拠はない**、というものだった。
 
@@ -37,17 +37,17 @@ Clarkeのアイデアは驚くほどシンプルだ——**ランダムなら着
 原論文には地図が1枚もない（場所は「南ロンドン」としか書かれていない）。なので、まず検定対象の領域を地図で見てみよう。Shaw & Shaw (2019)[^shaw] が公開した座標データを使う。
 
 ![V-1・V-2着弾点とClarke流の検定領域](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/00_map/fig0_v1v2_map_aoi.png)
-<sub>**図①-1**: 冒頭の地図に検定領域（破線）を重ねたもの。この矩形の中をさらに拡大して、検定対象のV-1を見る。</sub>
+<sub><sub>**図①-1**: 冒頭の地図に検定領域（破線）を重ねたもの。この矩形の中をさらに拡大して、検定対象のV-1を見る。</sub></sub>
 
 #### 手順2. 0.5 km四方のマス目576個に切る
 
 ![検定領域を576マスに分割](https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/4050635/b1cacf30-702b-4720-880d-433896b8234e.png)
-<sub>**図①-2**: 144 km²を0.5 km四方の576マスに分割。赤が検定対象の532発。</sub>
+<sub><sub>**図①-2**: 144 km²を0.5 km四方の576マスに分割。赤が検定対象の532発。</sub></sub>
 
 #### 手順3. 各マスに落ちたV-1の数を数える
 
 ![マスごとのヒット数](https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/4050635/a9b21427-f229-42cd-aa32-fedb7c317f7b.png)
-<sub>**図①-3**: マスごとのヒット数（0のマスは塗りなし）。</sub>
+<sub><sub>**図①-3**: マスごとのヒット数（0のマスは塗りなし）。</sub></sub>
 
 #### 手順4. 度数分布をポアソン分布と比べる
 
@@ -56,14 +56,14 @@ Clarkeのアイデアは驚くほどシンプルだ——**ランダムなら着
 ここで注意したいのは、**ランダム＝均等ではない**ということだ。試しに、本当にランダムに532発ばらまくシミュレーションを2回やってみる。
 
 ![一様ランダムに532発ばらまいたシミュレーション2回](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/01_clarke/fig1_grid_counts.png)
-<sub>**図①-4**: どちらも一様ランダムに532発をばらまいたもの。</sub>
+<sub><sub>**図①-4**: どちらも一様ランダムに532発をばらまいたもの。</sub></sub>
 
 どちらも完全にランダムなのに、「濃いマスの連なり」や「空白地帯」が自然に生じているし、ムラの出方も毎回違う。実測（図①-3）に見えていたムラも、この範囲に収まっているかもしれない——それを目視ではなく統計で確かめるのがポアソン分布との照合だ。
 
 では、実測の度数分布は本当にポアソン分布に従っているのか。マスごとのヒット数を数えて、理論値と比べる。
 
 ![観測度数とポアソン期待値の比較](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/01_clarke/fig1_poisson.png)
-<sub>**図①-5**: 観測度数とポアソン期待値。χ² = 6.20（自由度4）。Clarkeの度数からの再計算（p = 0.88[^chisq]）もShawらの再現（p = 0.18）も同じ結論で、本記事の計算はShawらと一致した。</sub>
+<sub><sub>**図①-5**: 観測度数とポアソン期待値。χ² = 6.20（自由度4）。Clarkeの度数からの再計算（p = 0.88[^chisq]）もShawらの再現（p = 0.18）も同じ結論で、本記事の計算はShawらと一致した。</sub></sub>
 
 χ²検定の結果は **p = 0.18**。有意水準5%を大きく上回り、**統計的には「ポアソン分布に従っている」と言えそうだ**（正確には「従っていないとは言えない」）。
 
@@ -76,7 +76,7 @@ Clarkeの方法には一つの死角がある。**マス目の度数分布は「
 「極端な話」では済まさずに、実際に作って確かめてみよう。実測のマスごと度数（0が237マス、1が189マス、…、5が1マス）を**多重集合としてそのまま保ったまま**、ヒット数の多いマスを東の列から順に詰め直した「反例データ」を構成する。度数分布が同一なので、χ²は定義上まったく同じ値（p = 0.18）を返す。
 
 ![度数分布が同一で配置だけ異なる反例](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/02_mi/fig2_adversarial.png)
-<sub>**図②-0**: 上が実測、下が同じ度数を東に寄せた反例。χ²（度数）はどちらも p = 0.18 で区別できないが、位置を見るJSDは反例を p < 0.0001 で棄却する（B = 10,000、構成と検定のコードは `article/02_mi/adversarial.py`。実測のJSD p値が後述の0.0025とわずかに違うのは独立のモンテカルロ実行による誤差）。</sub>
+<sub><sub>**図②-0**: 上が実測、下が同じ度数を東に寄せた反例。χ²（度数）はどちらも p = 0.18 で区別できないが、位置を見るJSDは反例を p < 0.0001 で棄却する（B = 10,000、構成と検定のコードは `article/02_mi/adversarial.py`。実測のJSD p値が後述の0.0025とわずかに違うのは独立のモンテカルロ実行による誤差）。</sub></sub>
 
 これほど露骨に偏っていてもχ²の値は1ビットも動かない——「度数分布は並びを捨てている」とはこういう意味だ。
 
@@ -87,10 +87,10 @@ Clarkeの方法には一つの死角がある。**マス目の度数分布は「
 - その乖離が偶然の範囲か、モンテカルロ・シミュレーション10,000回で判定する
 
 ![実測KDE密度と帰無密度の比較](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/02_mi/fig2_kde_maps.png)
-<sub>**図②-1**: 実測のKDE密度（上）と一様帰無の期待密度（中）。下段は後述する大域トレンド成分。</sub>
+<sub><sub>**図②-1**: 実測のKDE密度（上）と一様帰無の期待密度（中）。下段は後述する大域トレンド成分。</sub></sub>
 
 ![帰無分布と観測統計量](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/02_mi/fig2_null_dist.png)
-<sub>**図②-2**: シミュレーション10,000回の帰無分布と実測値。</sub>
+<sub><sub>**図②-2**: シミュレーション10,000回の帰無分布と実測値。</sub></sub>
 
 結果は **p = 0.0025**。χ²では「ランダムと区別がつかない」（p = 0.18）のに、位置まで見ると**一様ランダムでは説明できない偏りが検出される**。
 
@@ -103,15 +103,15 @@ Clarkeの方法には一つの死角がある。**マス目の度数分布は「
 逆に言えば、χ²という手法自体が悪いわけでもない。同じ532発を「列ごとの合計」で集計し直してχ²にかけると、東西方向の偏りは p = 0.008 でちゃんと検出できる（南北方向は p = 0.15 で検出されない）。**捨てていたのは手法ではなく、集計の設計だった**。
 
 ![列・行の周辺和に対するχ²検定](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/02_mi/fig2_marginals.png)
-<sub>**図②-3**: 同じマス目集計を、列（東西36本）と行（南北16本）の合計に潰してそれぞれ一様性のχ²検定にかけたもの。東西方向だけが棄却され、JSDが検出した勾配の向きと一致する。</sub>
+<sub><sub>**図②-3**: 同じマス目集計を、列（東西36本）と行（南北16本）の合計に潰してそれぞれ一様性のχ²検定にかけたもの。東西方向だけが棄却され、JSDが検出した勾配の向きと一致する。</sub></sub>
 
 図①-5と同じ流儀で、この周辺和の度数分布をポアソン期待値と見比べることもできる。列の合計はランダムならPoisson(λ=532/36≈14.8)、行の合計はPoisson(λ=532/16≈33.3)に従うはずだ。
 
 ![列合計の度数分布とポアソン期待値](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/02_mi/fig2_marginal_poisson_cols.png)
-<sub>**図②-4**: 列合計（東西方向36本）の度数分布。25発・27発といった裾の列がポアソン期待からはみ出しており、散らばりが大きい（分散指数1.66）。</sub>
+<sub><sub>**図②-4**: 列合計（東西方向36本）の度数分布。25発・27発といった裾の列がポアソン期待からはみ出しており、散らばりが大きい（分散指数1.66）。</sub></sub>
 
 ![行合計の度数分布とポアソン期待値](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/02_mi/fig2_marginal_poisson_rows.png)
-<sub>**図②-5**: 行合計（南北方向16本）の度数分布。本数が16本と少ないため凸凹してはいるが、ポアソン期待とおおむね整合する（分散指数1.37、χ² p = 0.15）。</sub>
+<sub><sub>**図②-5**: 行合計（南北方向16本）の度数分布。本数が16本と少ないため凸凹してはいるが、ポアソン期待とおおむね整合する（分散指数1.37、χ² p = 0.15）。</sub></sub>
 
 マス単位（図①-5）では分散指数0.999と完璧にポアソン的だったのに、**東西方向に束ねた途端に過分散（1.66）が現れる**。緩やかな勾配は、細かく切ると各マスの期待値の差として薄まって見えなくなるが、勾配の向きに沿って束ねると分散として浮かび上がる——集計の設計がすべて、ということがここからも見える。
 
@@ -138,12 +138,12 @@ Clarkeの方法には一つの死角がある。**マス目の度数分布は「
 
 > The scientists and engineers responsible for V2 went on to play key roles in the post-war space programmes of the United States and Soviet Union. In particular, the V2's chief designer was rocket scientist Wernher von Braun, who would go on to design rockets for the United States military. [...] In 1969, a rocket designed by von Braun carried American astronauts to the Moon.
 >
-> <sub>— Imperial War Museums, "[The V weapons](https://www.iwm.org.uk/history/second-world-war/bombing/v-weapons)"</sub>
+> <sub><sub>— Imperial War Museums, "[The V weapons](https://www.iwm.org.uk/history/second-world-war/bombing/v-weapons)"</sub></sub>
 
 そして1946年——Clarkeがポアソン分布の論文を書いたその年に、ホワイトサンズで打ち上げられたV-2（13号機）が、人類初の宇宙からの地球の写真を撮っている。
 
 ![宇宙から撮影された最初の地球の写真（V-2、1946年）](https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/4050635/b816e6ad-276c-480a-bb2e-881a35be5f6c.jpeg)
-<sub>**図③**: 1946年10月24日、V-2搭載カメラによる宇宙からの最初の地球写真。U.S. Army / White Sands Missile Range–Applied Physics Laboratory（[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:First_photo_from_space.jpg)、パブリックドメイン）</sub>
+<sub><sub>**図③**: 1946年10月24日、V-2搭載カメラによる宇宙からの最初の地球写真。U.S. Army / White Sands Missile Range–Applied Physics Laboratory（[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:First_photo_from_space.jpg)、パブリックドメイン）</sub></sub>
 
 ## 出典・ライセンス
 
