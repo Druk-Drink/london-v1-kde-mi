@@ -84,3 +84,42 @@ fig.suptitle(
 )
 fig.savefig(OUT / "fig2_marginals.png", bbox_inches="tight")
 print(f"saved: fig2_marginals.png (col p={p_c:.4f}, row p={p_r:.4f})")
+
+
+# --- 周辺和の度数分布 vs ポアソン期待（fig1_poisson と同様式・縦横2枚） ---
+def marginal_poisson_fig(v, lam, n_bins_label, fname, title, xlab):
+    ks = np.arange(0, int(v.max()) + 3)
+    obs = np.array([(v == k).sum() for k in ks])
+    exp = stats.poisson.pmf(ks, lam) * len(v)
+    fig, ax = plt.subplots(figsize=(8, 4.2), dpi=200)
+    ax.bar(ks, obs, 0.75, color=BAR, edgecolor="white", lw=0.5, zorder=2,
+           label=f"観測（{n_bins_label}）")
+    ax.plot(ks, exp, "o--", color=INK, ms=5, lw=1.4, zorder=3,
+            label=f"ポアソン期待値 (λ={lam:.1f})")
+    lo = max(0, int(v.min()) - 3)
+    ax.set_xlim(lo - 0.7, ks[-1] + 0.7)
+    ax.set_xlabel(xlab)
+    ax.set_ylabel("本数")
+    ax.set_title(title, fontsize=12, loc="left")
+    ax.legend(frameon=False, fontsize=9)
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.grid(axis="y", color="#E3E0D8", lw=0.7, zorder=0)
+    fig.tight_layout()
+    fig.savefig(OUT / fname, bbox_inches="tight")
+    print("saved:", fname)
+
+
+marginal_poisson_fig(
+    col, n / 36, "東西方向の列 36本", "fig2_marginal_poisson_cols.png",
+    "列合計（東西方向）の度数分布: 期待より散らばりが大きい",
+    "列の合計ヒット数 k",
+)
+marginal_poisson_fig(
+    row, n / 16, "南北方向の行 16本", "fig2_marginal_poisson_rows.png",
+    "行合計（南北方向）の度数分布: ポアソンとおおむね整合",
+    "行の合計ヒット数 k",
+)
+
+# 分散指数も出力（ポアソンなら1）
+print(f"列の分散指数 var/mean = {col.var(ddof=1)/col.mean():.2f}")
+print(f"行の分散指数 var/mean = {row.var(ddof=1)/row.mean():.2f}")
