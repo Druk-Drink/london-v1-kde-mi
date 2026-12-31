@@ -5,7 +5,7 @@
 ![V-1の直撃を受けたCleverly Estate（1945年）](https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Cleverly_estate_after_a_direct_hit_from_a_V1_rocket%2C_1945_%286841305380%29.jpg/1280px-Cleverly_estate_after_a_direct_hit_from_a_V1_rocket%2C_1945_%286841305380%29.jpg)
 <sub>V兵器（V-1飛行爆弾）の直撃を受けた集合住宅 Cleverly Estate（ロンドン西部 Shepherd's Bush、1945年）。この一撃で住民30人が亡くなった。写真: © PeabodyLDN（[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cleverly_estate_after_a_direct_hit_from_a_V1_rocket,_1945_(6841305380).jpg), CC BY 2.0）</sub>
 
-こうした被害は一箇所にとどまらない。1944年から45年にかけて、V-1とV-2は合わせて1,000発以上がロンドンに降りそそいだ。LCCの被害地図から復元された着弾点を、現代の地図に重ねてみる。
+1944年から45年にかけて、ロンドンにはV-1だけで2,300発以上（発射数は約1万発）、V-2も数百発が落ちた[^counts]。LCCの被害地図から復元された着弾点を、現代の地図に重ねてみる。
 
 ![ロンドンに落ちたV-1・V-2の着弾点地図](https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/4050635/8adcf06d-14c6-4f38-9384-d6d73e4dbdc9.png)
 <sub>**図⓪**: ロンドン・カウンティ議会（LCC）の爆撃被害地図から復元された着弾点[^data]。青がV-1（887件）、赤がV-2（119件）。タワーブリッジとビッグベンの写真は場所のイメージをつかむための目印であり、これらの建物に着弾したという意味ではない。写真: Tower Bridge © Diliff, Big Ben © Lisboaff（Wikimedia Commons, CC BY-SA 3.0）</sub>
@@ -155,6 +155,7 @@ Clarkeの方法には一つの死角がある。**マス目の度数分布は「
 - Clarke, R. D. (1946) "An Application of the Poisson Distribution", *Journal of the Institute of Actuaries*, 72, 481
 - Shaw, L. P. & Shaw, L. F. (2019) "The flying bomb and the actuary", *Significance*, 16(5), 12–17（2025年3月訂正版）
 
+[^counts]: V-1の数字はShaw & Shaw (2019)より（「9か月間で2,300発以上の飛行爆弾がロンドンに落ち、推定5,500人が死亡」）。発射数約1万発は帝国戦争博物館（IWM）「The V weapons」より。本記事の地図に出てくるのはこのうちLCC（ロンドン・カウンティ）境界内で記録された887発（V-1）と119発（V-2）。
 [^clarke]: Clarke, R. D. (1946)。本文は実質1ページ＋表1つ。保険会社Prudentialの数理士だが、Shawらによれば、この論文は彼が戦時中に航空機生産省のためにV-1の分布を分析した軍事情報業務を、暗に示したものだという。
 [^v1v2]: Clarke (1946) の原文は「flying-bomb attack」とだけ書いており、扱ったのはV-1の537発のみ。V-2（rocket）への言及は一度もない。V-2が「ランダムの恐怖」の象徴として語り継がれているのは、ピンチョンの小説『重力の虹』がClarkeのポアソン分布の逸話をV-2に重ねて描いたためで、Shaw & Shaw (2019) はこの取り違えを指摘した上で、V-2にClarke流の検定を初めて適用した（2025年の訂正版で「V-2はポアソン分布を棄却、p = 0.0077」）。V-2の統計的検証は少数データ（64発）の扱いが絡むため、本記事の続編で扱う。
 [^data]: LCC爆撃被害地図（190ページのA3資料）から[Shaw兄弟が手動で座標化したもの](https://www.google.com/maps/d/viewer?mid=1VwyxV_e_LAwzbyJPCAF-C7aCRVNA5W7N&ll=51.509018493447314%2C-0.05324588962980492&z=14)。地図は建物被害の記録が基礎のため、公園・水面などへの着弾は記録が薄い可能性がある点は留意。
