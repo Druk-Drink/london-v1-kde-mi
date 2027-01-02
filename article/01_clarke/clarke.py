@@ -144,7 +144,7 @@ ax.bar(
     ks, obs_freq, width, color="#4A90C4", label="観測マス数", zorder=2,
     edgecolor="#2B5F8A", linewidth=0.8,
 )
-ax.plot(ks, exp_freq, "o--", color=INK, ms=7, lw=1.5, label=f"ポアソン期待値 (λ={lam:.3f})", zorder=3)
+ax.plot(ks, exp_freq, "o--", color="#B3261E", ms=7, lw=1.5, label=f"ポアソン期待値 (λ={lam:.3f})", zorder=3)
 for k, o in zip(ks, obs_freq):
     ax.text(k, o + 4, str(int(o)), ha="center", fontsize=9, color=INK)
 ax.set_xticks(ks, ["0", "1", "2", "3", "4", "5+"])

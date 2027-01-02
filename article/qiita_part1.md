@@ -80,7 +80,7 @@ Clarkeのアイデアは驚くほどシンプルだ——**ランダムなら着
 
 532発を576マスで割ると、1マスあたり平均 λ = 532/576 ≈ 0.92発。ランダムなら、ヒット数の度数分布はポアソン分布[^textbook] Poisson(0.92) に従い、「k発落ちたマスがいくつあるはずか」が理論値として計算できる。実測と比べる。
 
-![観測度数とポアソン期待値の比較](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/01_clarke/fig1_poisson.png?v=20270102b)
+![観測度数とポアソン期待値の比較](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/01_clarke/fig1_poisson.png?v=20270102c)
 <sub><sub>**図①-6**: 観測度数とポアソン期待値を重ねたもの。</sub></sub>
 
 #### ポアソン分布と比べる（厳密に）
