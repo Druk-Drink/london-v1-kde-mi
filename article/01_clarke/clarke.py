@@ -82,10 +82,10 @@ img = fetch_basemap_bng(mx0, mx1, my0, my1, to_ll, zoom=12)
 fig, ax = plt.subplots(figsize=(10, 6), dpi=200)
 ax.imshow(img, extent=[mx0, mx1, my0, my1], origin="upper")
 out = ~inside
-ax.scatter(bng[out, 0], bng[out, 1], s=14, c="#8A8F98", edgecolors="white", linewidths=0.3, alpha=0.8, zorder=2,
-           label="V-1（領域外）")
+ax.scatter(bng[out, 0], bng[out, 1], s=14, c="#A9C6E8", edgecolors="white", linewidths=0.3,
+           alpha=0.85, zorder=2, label="V-1（領域外・対象外）")
 ax.scatter(
-    pts[:, 0], pts[:, 1], s=18, c=V1_COLOR, edgecolors="white", linewidths=0.4, alpha=0.85,
+    pts[:, 0], pts[:, 1], s=18, c="#2B6CB0", edgecolors="white", linewidths=0.4, alpha=0.9,
     zorder=3, label="V-1（検定対象 532 発）",
 )
 # 0.5 km x 0.5 km のマス目（36 x 16 = 576個）

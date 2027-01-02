@@ -79,8 +79,8 @@ V-1が「狙い」なしに落ちるとしよう。つまり、どの場所も�
 
 この領域を0.5 km四方のマス目576個に切る。
 
-![検定領域を576マスに分割](https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/4050635/b1cacf30-702b-4720-880d-433896b8234e.png)
-<sub><sub>**図①-5**: 144 km²を0.5 km四方の576マスに分割。赤が検定対象の532発。</sub></sub>
+![検定領域を576マスに分割](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/01_clarke/fig1_aoi_map.png?v=20270102f)
+<sub><sub>**図①-5**: 144 km²を0.5 km四方の576マスに分割。濃い青が検定対象の532発、薄い青は領域外のV-1。</sub></sub>
 
 そして、各マスに落ちたV-1の数を数える。
 
