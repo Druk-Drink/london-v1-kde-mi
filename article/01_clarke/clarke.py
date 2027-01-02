@@ -113,30 +113,26 @@ fig.tight_layout(pad=0.3)
 fig.savefig(OUT / "fig1_aoi_map.png", bbox_inches="tight")
 print("saved: fig1_aoi_map.png")
 
-# --- 図2: 一様ランダム532発のシミュレーション2回（ランダム＝均等ではない） ---
+# --- 図2: ポアソン点過程のデモ（10x10=100マスに100発を一様ランダム、10回） ---
+# ランダム系は赤、実測系は青、という配色ルールで統一する
 rng = np.random.default_rng(1946)
 sims = []
-for _ in range(2):
-    rand_pts = REGION_A.sample_uniform(n, rng)
-    rix = ((rand_pts[:, 0] - REGION_A.xmin) // REGION_A.cell).astype(int)
-    riy = ((rand_pts[:, 1] - REGION_A.ymin) // REGION_A.cell).astype(int)
-    rc = np.zeros_like(counts)
-    np.add.at(rc, (riy, rix), 1)
+for _ in range(10):
+    pts_r = rng.uniform(0, 10, (100, 2)).astype(int)
+    rc = np.zeros((10, 10), int)
+    np.add.at(rc, (pts_r[:, 1], pts_r[:, 0]), 1)
     sims.append(rc)
 
-vmax = max(s.max() for s in sims)
-fig, axes = plt.subplots(2, 1, figsize=(10, 5.8), dpi=200)
-fig.suptitle(
-    f"完全ランダムに{n}発ばらまくシミュレーションを2回やると…",
-    fontsize=13, x=0.44, y=0.98,
-)
-for ax, (lab, c) in zip(axes, [("シミュレーション 1回目", sims[0]), ("シミュレーション 2回目", sims[1])]):
-    im = ax.imshow(c, origin="lower", cmap=SEQ_CMAP, vmin=0, vmax=vmax, aspect="equal")
-    ax.set_title(lab, fontsize=11.5, fontweight="bold", loc="left")
+vmax = max(c.max() for c in sims)
+fig, axes = plt.subplots(2, 5, figsize=(10, 4.6), dpi=200, layout="constrained")
+fig.suptitle("100マスに100発、完全ランダムにばらまく（10回繰り返し）", fontsize=13)
+for i, (ax, c) in enumerate(zip(axes.ravel(), sims), 1):
+    im = ax.imshow(c, origin="lower", cmap="Reds", vmin=0, vmax=vmax, aspect="equal")
+    ax.set_title(f"{i}回目", fontsize=9.5, loc="left")
     ax.set_xticks([])
     ax.set_yticks([])
-cbar = fig.colorbar(im, ax=axes, shrink=0.85, pad=0.015)
-cbar.set_label("0.25 km²マスごとのヒット数", fontsize=9)
+cbar = fig.colorbar(im, ax=axes, shrink=0.8, pad=0.01)
+cbar.set_label("マスごとのヒット数", fontsize=9)
 fig.savefig(OUT / "fig1_grid_counts.png", bbox_inches="tight")
 print("saved: fig1_grid_counts.png")
 
