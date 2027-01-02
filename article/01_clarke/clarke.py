@@ -146,7 +146,7 @@ ks = np.arange(6)
 width = 0.6
 ax.bar(
     ks, obs_freq, width, color="#4A90C4", label="観測マス数", zorder=2,
-    edgecolor="white", linewidth=0.5,
+    edgecolor="#2B5F8A", linewidth=0.8,
 )
 ax.plot(ks, exp_freq, "o--", color=INK, ms=7, lw=1.5, label=f"ポアソン期待値 (λ={lam:.3f})", zorder=3)
 for k, o in zip(ks, obs_freq):
@@ -209,7 +209,7 @@ print("saved: fig1_aoi_counts_map.png")
 
 # --- 図3b: 観測度数のみ（ポアソン期待値なし） ---
 fig, ax = plt.subplots(figsize=(8, 4.2), dpi=200)
-ax.bar(ks, obs_freq, 0.6, color="#4A90C4", zorder=2, edgecolor="white", linewidth=0.5)
+ax.bar(ks, obs_freq, 0.6, color="#4A90C4", zorder=2, edgecolor="#2B5F8A", linewidth=0.8)
 for k, o in zip(ks, obs_freq):
     ax.text(k, o + 4, str(int(o)), ha="center", fontsize=9, color=INK)
 ax.set_xticks(ks, ["0", "1", "2", "3", "4", "5+"])
@@ -232,7 +232,6 @@ ax.plot(x, pdf_c, color=INK, lw=1.8, zorder=3)
 mask = x >= chi2
 ax.fill_between(x[mask], pdf_c[mask], color="#4A90C4", alpha=0.55, zorder=2,
                 label=f"χ²が{chi2:.2f}以上になる確率 = {pval:.2f}")
-ax.fill_between(x[~mask], pdf_c[~mask], color="#E3E0D8", alpha=0.5, zorder=1)
 ax.axvline(chi2, color="#B3261E", lw=2, zorder=4)
 ax.text(chi2 + 0.25, chi2_dist.pdf(chi2, 4) + 0.02, f"観測値 χ² = {chi2:.2f}",
         color="#B3261E", fontsize=10.5, fontweight="bold")

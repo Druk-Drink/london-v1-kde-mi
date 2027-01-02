@@ -73,14 +73,14 @@ Clarkeのアイデアは驚くほどシンプルだ——**ランダムなら着
 
 数えた結果を度数分布（0発のマスが何個、1発のマスが何個、…）にまとめると、こうなる。
 
-![観測された度数分布](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/01_clarke/fig1_freq_obs.png?v=20261231a)
+![観測された度数分布](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/01_clarke/fig1_freq_obs.png?v=20270102b)
 <sub><sub>**図①-5**: マスごとのヒット数の度数分布。</sub></sub>
 
 #### ポアソン分布と比べる
 
 532発を576マスで割ると、1マスあたり平均 λ = 532/576 ≈ 0.92発。ランダムなら、ヒット数の度数分布はポアソン分布[^textbook] Poisson(0.92) に従い、「k発落ちたマスがいくつあるはずか」が理論値として計算できる。実測と比べる。
 
-![観測度数とポアソン期待値の比較](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/01_clarke/fig1_poisson.png?v=20261231a)
+![観測度数とポアソン期待値の比較](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/01_clarke/fig1_poisson.png?v=20270102b)
 <sub><sub>**図①-6**: 観測度数とポアソン期待値を重ねたもの。</sub></sub>
 
 #### ポアソン分布と比べる（厳密に）
@@ -103,7 +103,7 @@ $$\frac{(観測 - 期待)^2}{期待}$$
 
 最大の寄与でも3.12（k=2のマスが期待より17個ほど多い）で、突出した区分はない。このχ² = 6.20が「ランダムでも偶然出る範囲」かどうかは、χ²分布（自由度4[^chisq]）と照らして判定できる。
 
-![χ²分布（自由度4）と観測値の位置](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/01_clarke/fig1_chi2_dist.png?v=20270102a)
+![χ²分布（自由度4）と観測値の位置](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/01_clarke/fig1_chi2_dist.png?v=20270102b)
 <sub><sub>**図①-7**: ランダムならχ²値が従う分布（自由度4）。赤線が今回の観測値6.20で、それ以上の値が出る確率（青い面積）がp値。</sub></sub>
 
 観測値6.20より大きなズレは、ランダムでも18%の確率で偶然起きる——つまり **p = 0.18** で、有意水準5%を大きく上回る。**統計的には「ポアソン分布に従っている」と言えそうだ**（正確には「従っていないとは言えない」）。Clarkeの度数からの再計算（p = 0.88[^chisq]）もShawらの再現（p = 0.18）も同じ結論で、本記事の計算はShawらと一致した。
