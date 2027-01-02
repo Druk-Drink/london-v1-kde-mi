@@ -221,3 +221,28 @@ ax.grid(axis="y", color="#E3E0D8", lw=0.7, zorder=0)
 fig.tight_layout()
 fig.savefig(OUT / "fig1_freq_obs.png", bbox_inches="tight")
 print("saved: fig1_freq_obs.png")
+
+# --- 図4: χ²分布（自由度4）と観測値の位置 ---
+from scipy.stats import chi2 as chi2_dist
+
+x = np.linspace(0, 18, 400)
+pdf_c = chi2_dist.pdf(x, 4)
+fig, ax = plt.subplots(figsize=(8, 4.0), dpi=200)
+ax.plot(x, pdf_c, color=INK, lw=1.8, zorder=3)
+mask = x >= chi2
+ax.fill_between(x[mask], pdf_c[mask], color="#4A90C4", alpha=0.55, zorder=2,
+                label=f"χ²が{chi2:.2f}以上になる確率 = {pval:.2f}")
+ax.fill_between(x[~mask], pdf_c[~mask], color="#E3E0D8", alpha=0.5, zorder=1)
+ax.axvline(chi2, color="#B3261E", lw=2, zorder=4)
+ax.text(chi2 + 0.25, chi2_dist.pdf(chi2, 4) + 0.02, f"観測値 χ² = {chi2:.2f}",
+        color="#B3261E", fontsize=10.5, fontweight="bold")
+ax.set_xlabel("χ² 値")
+ax.set_ylabel("確率密度")
+ax.set_title("ランダムならχ²値はこの分布に従う（χ²分布・自由度4）", fontsize=12, loc="left")
+ax.legend(frameon=False, fontsize=10, loc="upper right")
+ax.set_xlim(0, 18)
+ax.set_ylim(bottom=0)
+ax.spines[["top", "right"]].set_visible(False)
+fig.tight_layout()
+fig.savefig(OUT / "fig1_chi2_dist.png", bbox_inches="tight")
+print("saved: fig1_chi2_dist.png")
