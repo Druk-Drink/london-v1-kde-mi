@@ -136,6 +136,28 @@ cbar.set_label("マスごとのヒット数", fontsize=9)
 fig.savefig(OUT / "fig1_grid_counts.png", bbox_inches="tight")
 print("saved: fig1_grid_counts.png")
 
+# --- 図2b: 10回それぞれの度数分布 + Poisson(1) 理論線 ---
+kmax_sim = max(c.max() for c in sims)
+ks_sim = np.arange(0, kmax_sim + 1)
+fig, ax = plt.subplots(figsize=(8, 4.4), dpi=200)
+for idx, c in enumerate(sims):
+    freq = np.array([(c == k).sum() for k in ks_sim])
+    ax.plot(ks_sim, freq, color="#E08A80", lw=1.2, alpha=0.8, zorder=2,
+            label="シミュレーション各回" if idx == 0 else None)
+theo = stats.poisson.pmf(ks_sim, 1.0) * 100
+ax.plot(ks_sim, theo, "o--", color="#B3261E", ms=7, lw=2, zorder=3,
+        label="ポアソン分布 Poisson(λ=1) × 100マス")
+ax.set_xticks(ks_sim)
+ax.set_xlabel("マス内のヒット数 k")
+ax.set_ylabel("マス数")
+ax.set_title("10回ぶんの度数分布はバラつくが、どれも同じ形のまわりに散る", fontsize=12, loc="left")
+ax.legend(frameon=False, fontsize=10)
+ax.spines[["top", "right"]].set_visible(False)
+ax.grid(axis="y", color="#E3E0D8", lw=0.7, zorder=0)
+fig.tight_layout()
+fig.savefig(OUT / "fig1_sim_poisson.png", bbox_inches="tight")
+print("saved: fig1_sim_poisson.png")
+
 # --- 図3: 観測度数 vs ポアソン期待 ---
 fig, ax = plt.subplots(figsize=(8, 4.6), dpi=200)
 ks = np.arange(6)
