@@ -255,21 +255,25 @@ fig.tight_layout(pad=0.3)
 PE = [__import__("matplotlib.patheffects", fromlist=["w"]).withStroke(linewidth=5, foreground="white")]
 th = np.linspace(0, 2 * np.pi, 120)
 
-def spot(cx2, cy2, r, color, label, tx, ty):
-    ax.plot(cx2 + r * np.cos(th), cy2 + r * np.sin(th), color="white", lw=5.5, zorder=6)
-    ax.plot(cx2 + r * np.cos(th), cy2 + r * np.sin(th), color=color, lw=2.4,
-            ls=(0, (4, 2)), zorder=7)
+def spot(cx2, cy2, r, color, label, tx, ty, anchor="ne"):
+    # 塗りつぶし半透明 + 白縁取り付きの太い実線で強調
+    ax.fill(cx2 + r * np.cos(th), cy2 + r * np.sin(th), color=color, alpha=0.22, zorder=5)
+    ax.plot(cx2 + r * np.cos(th), cy2 + r * np.sin(th), color="white", lw=6.5, zorder=6)
+    ax.plot(cx2 + r * np.cos(th), cy2 + r * np.sin(th), color=color, lw=3.2, zorder=7)
+    sx2 = 1 if "e" in anchor else -1
+    sy2 = 1 if "n" in anchor else -1
     ax.annotate(
-        label, xy=(cx2 + r * 0.72, cy2 + r * 0.72), xytext=(tx, ty),
-        fontsize=10.5, fontweight="bold", color=color, ha="left", va="bottom", zorder=8,
+        label, xy=(cx2 + r * 0.72 * sx2, cy2 + r * 0.72 * sy2), xytext=(tx, ty),
+        fontsize=10.5, fontweight="bold", color=color, ha="left",
+        va="bottom" if sy2 > 0 else "top", zorder=8,
         arrowprops=dict(arrowstyle="-", color=color, lw=2.4, path_effects=PE),
         bbox=dict(facecolor="white", alpha=0.95, edgecolor=color, lw=0.8,
                   boxstyle="round,pad=0.3"),
     )
 
 spot(537810.0, 177330.0, 500, "#8E44AD",
-     "グリニッジ駅周辺（半径300 mに6発・後述）", 537810 + 2600, 177330 + 2400)
+     "グリニッジ駅周辺（半径300 mに6発・後述）", 537810 + 2600, 177330 + 2400, "ne")
 spot(533500.0, 178750.0, 500, "#1E8E5A",
-     "オールド・ケント・ロード周辺（半径500 mに0発・後述）", 533500 - 11500, 178750 + 3300)
+     "オールド・ケント・ロード周辺（半径500 mに0発・後述）", 533500 - 9500, 178750 - 5200, "sw")
 fig.savefig(OUT / "fig0_v1v2_map_landmarks.png", bbox_inches="tight")
 print("saved: fig0_v1v2_map_landmarks.png")

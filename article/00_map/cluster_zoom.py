@@ -37,8 +37,9 @@ ax.scatter(
 )
 # 半径300m円（クラスターの目安）
 th = np.linspace(0, 2 * np.pi, 200)
-ax.plot(cx + 300 * np.cos(th), cy + 300 * np.sin(th), color="#8E44AD", lw=2.2,
-        ls=(0, (5, 3)), zorder=4)
+ax.fill(cx + 300 * np.cos(th), cy + 300 * np.sin(th), color="#8E44AD", alpha=0.12, zorder=3)
+ax.plot(cx + 300 * np.cos(th), cy + 300 * np.sin(th), color="white", lw=5, zorder=4)
+ax.plot(cx + 300 * np.cos(th), cy + 300 * np.sin(th), color="#8E44AD", lw=2.6, zorder=5)
 ax.text(cx, cy + 320, "半径 300 m に 6 発", color="#8E44AD", fontsize=12,
         fontweight="bold", ha="center", va="bottom", zorder=5,
         bbox=dict(facecolor="white", alpha=0.88, edgecolor="none", boxstyle="round,pad=0.3"))
@@ -77,8 +78,9 @@ if len(pts2):
     ax.scatter(pts2[:, 0], pts2[:, 1], s=180, c=V1_COLOR, edgecolors="white",
                linewidths=1.6, alpha=0.9, zorder=3)
 th = np.linspace(0, 2 * np.pi, 200)
-ax.plot(ex + 500 * np.cos(th), ey + 500 * np.sin(th), color="#1E8E5A", lw=2.2,
-        ls=(0, (5, 3)), zorder=4)
+ax.fill(ex + 500 * np.cos(th), ey + 500 * np.sin(th), color="#1E8E5A", alpha=0.12, zorder=3)
+ax.plot(ex + 500 * np.cos(th), ey + 500 * np.sin(th), color="white", lw=5, zorder=4)
+ax.plot(ex + 500 * np.cos(th), ey + 500 * np.sin(th), color="#1E8E5A", lw=2.6, zorder=5)
 ax.text(ex, ey, "半径 500 m に 0 発", color="#1E8E5A", fontsize=13,
         fontweight="bold", ha="center", va="center", zorder=5,
         bbox=dict(facecolor="white", alpha=0.9, edgecolor="none", boxstyle="round,pad=0.35"))

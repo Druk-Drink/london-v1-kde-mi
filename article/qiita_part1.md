@@ -7,19 +7,19 @@
 
 1944年から45年にかけて、ロンドンにはV-1だけで2,300発以上（発射数は約1万発）、V-2も数百発が落ちた[^counts]。被害地図から復元された着弾点を、現代の地図に重ねてみる。
 
-![ロンドンに落ちたV-1・V-2の着弾点地図](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/00_map/fig0_v1v2_map_landmarks.png?v=20270102d)
+![ロンドンに落ちたV-1・V-2の着弾点地図](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/00_map/fig0_v1v2_map_landmarks.png?v=20270102e)
 <sub><sub>**図⓪**: ロンドン・カウンティ議会（LCC）の爆撃被害地図から復元された着弾点[^data]。青がV-1（887件）、赤がV-2（119件）。タワーブリッジとビッグベンの写真は場所のイメージをつかむための目印であり、これらの建物に着弾したという意味ではない。写真: Tower Bridge © Diliff, Big Ben © Lisboaff（Wikimedia Commons, CC BY-SA 3.0）</sub></sub>
 
 ロンドン市民の間ではこう噂された——「**狙われている地区がある**」。同じ場所の近くに何発も落ちるからだ。
 
 例えばグリニッジ駅の周辺。駅をはさんだ半径300 mの円の中に、V-1が6発落ちている。これを見れば「鉄道が狙われている」と考えるのが自然だろう。
 
-![グリニッジ駅周辺のV-1着弾ズームアップ](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/00_map/fig0_cluster_zoom.png?v=20270102d)
+![グリニッジ駅周辺のV-1着弾ズームアップ](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/00_map/fig0_cluster_zoom.png?v=20270102e)
 <sub><sub>グリニッジ駅周辺のズームアップ。青がV-1着弾点。地図: © OpenStreetMap contributors (ODbL) / データ: Shaw & Shaw, Zenodo (CC-BY 4.0)</sub></sub>
 
 一方で、そこから西へ4 kmほどのオールド・ケント・ロード周辺には、同じ縮尺で見ても半径500 mに1発も落ちていない場所がある。
 
-![オールド・ケント・ロード周辺の空白地帯ズームアップ](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/00_map/fig0_empty_zoom.png?v=20270102d)
+![オールド・ケント・ロード周辺の空白地帯ズームアップ](https://raw.githubusercontent.com/Druk-Drink/london-v1-kde-mi/main/article/00_map/fig0_empty_zoom.png?v=20270102e)
 <sub><sub>同じ縮尺のズームアップ。この円の中にV-1の記録はない。地図: © OpenStreetMap contributors (ODbL) / データ: Shaw & Shaw, Zenodo (CC-BY 4.0)</sub></sub>
 
 密に落ちた場所と、まったく落ちていない場所。この差は「狙い」なのか、それとも偶然でも起きることなのか。
