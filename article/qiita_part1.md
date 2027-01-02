@@ -44,6 +44,9 @@ Clarkeが何を・どうやって確かめたのかを、実データ・実座�
 
 彼のアイデアはシンプルだった。**ランダムなら着弾点はポアソン分布に従う。では、観測データはポアソン分布に従うのか？** というものだ。なお、Clarkeが検定したのはV-2ではなく、数の多いV-1飛行爆弾のほうである[^v1v2]。
 
+![発射台上のV-1飛行爆弾（1944年）](https://upload.wikimedia.org/wikipedia/commons/b/bf/Bundesarchiv_Bild_146-1975-117-26%2C_Marschflugk%C3%B6rper_V1_vor_Start.jpg)
+<sub><sub>発射前のV-1飛行爆弾（Fieseler Fi 103、1944年）。パルスジェットエンジンと翼を持つ、今でいう巡航ミサイル。写真: Bundesarchiv, Bild 146-1975-117-26 / Lysiak / [CC BY-SA 3.0 DE](https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_146-1975-117-26,_Marschflugk%C3%B6rper_V1_vor_Start.jpg)（ドイツ連邦公文書館 / Wikimedia Commons）</sub></sub>
+
 #### ランダムなら、ポアソン分布に従う
 
 V-1が「狙い」なしに落ちるとしよう。つまり、どの場所も等しく落ちやすく、互いに独立に落ちる（空間統計でいう一様ポアソン点過程）。このとき着弾はどんな姿になるだろうか。直感的には「だいたい均等にばらける」ように思える。試しに、10×10＝100マスに100発（1マスあたり平均1発）をランダムにばらまいてみると——
